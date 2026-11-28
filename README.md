@@ -1,6 +1,6 @@
 # init-agents
 
-Cross-platform CLI (macOS, Linux, Windows) that copies the bundled `.agents/` directory (excluding `__pycache__`, `*.pyc`, `*.pyo`, and `.DS_Store`) and `AGENTS.md` into your current working directory.
+Cross-platform CLI (macOS, Linux, Windows) that copies the bundled `.agents/` directory (excluding `__pycache__`, `*.pyc`, `*.pyo`, and `.DS_Store`), `AGENTS.md`, and `project.template.md` into your current working directory.
 
 ## Requirements
 
@@ -28,7 +28,7 @@ uv tool install git+https://github.com/<org>/<repo>.git
 
 #### What `uv tool install` does
 
-1. **Builds the package**: Reads `pyproject.toml` and uses `hatchling` to package `src/init_agents` together with a bundled copy of `.agents/` (excluding `__pycache__`, `*.pyc`, `*.pyo`, `.DS_Store`) and `AGENTS.md`.
+1. **Builds the package**: Reads `pyproject.toml` and uses `hatchling` to package `src/init_agents` together with a bundled copy of `.agents/` (excluding `__pycache__`, `*.pyc`, `*.pyo`, `.DS_Store`), `AGENTS.md`, and `project.template.md`.
 2. **Creates an isolated environment**: Installs the package into its own managed virtual environment under uv's tool directory (default `~/.local/share/uv/tools/init-agents` on macOS/Linux, `%APPDATA%\uv\tools\init-agents` on Windows) without modifying your system Python or any project virtual environment.
 3. **Exposes the `init-agents` command**: Places the `init-agents` executable in uv's tool bin directory (default `~/.local/bin` on macOS/Linux, `%USERPROFILE%\.local\bin` on Windows). As long as that directory is on your `PATH`, you can run `init-agents` from anywhere.
 4. **Leaves the current directory untouched**: Installing only registers the CLI; files are copied only when you run `init-agents`.
@@ -70,9 +70,9 @@ python3 -m pip install /path/to/md-agent-files
 
 *(Ensure the chosen `bin` / `Scripts` directory is on your `PATH` to invoke `init-agents` directly.)*
 
-## Updating After Editing `.agents/` or `AGENTS.md`
+## Updating After Editing `.agents/`, `AGENTS.md`, or `project.template.md`
 
-A standard install bundles a snapshot of `.agents/` and `AGENTS.md`. If you edit files in this repository later, either:
+A standard install bundles a snapshot of `.agents/`, `AGENTS.md`, and `project.template.md`. If you edit files in this repository later, either:
 
 - **Reinstall** to pick up the updated snapshot:
   ```sh
@@ -93,6 +93,8 @@ Navigate to the target project directory and run:
 cd /path/to/your-project
 init-agents
 ```
+
+After running `init-agents`, create `project.md` in the root of your project (for example by copying or renaming `project.template.md`) and fill in your project-specific choices. `AGENTS.md` includes `project.md`, and `init-agents` never creates or overwrites `project.md`.
 
 - By default, `init-agents` refuses to overwrite existing files and exits with a non-zero status code without modifying anything.
 - Pass `--force` (or `-f`) to overwrite existing files:

@@ -12,7 +12,7 @@ import sys
 
 from init_agents import __version__
 
-BUNDLED_ENTRIES: tuple[str, ...] = (".agents", "AGENTS.md")
+BUNDLED_ENTRIES: tuple[str, ...] = (".agents", "AGENTS.md", "project.template.md")
 SKIPPED_DIR_NAMES: frozenset[str] = frozenset({"__pycache__"})
 SKIPPED_FILE_NAMES: frozenset[str] = frozenset({".DS_Store"})
 SKIPPED_FILE_SUFFIXES: frozenset[str] = frozenset({".pyc", ".pyo"})
@@ -36,7 +36,7 @@ def _has_bundled_entries(root: Path) -> bool:
 
 @contextmanager
 def resolve_bundle_root(override: Path | None = None) -> Iterator[Path]:
-    """Yield the filesystem path containing the bundled .agents directory and AGENTS.md."""
+    """Yield the filesystem path containing the bundled .agents directory, AGENTS.md, and project.template.md."""
     if override is not None:
         resolved = override.resolve()
         if not _has_bundled_entries(resolved):
@@ -59,7 +59,7 @@ def resolve_bundle_root(override: Path | None = None) -> Iterator[Path]:
         return
 
     raise FileNotFoundError(
-        "Could not locate bundled .agents directory and AGENTS.md. "
+        "Could not locate bundled .agents directory, AGENTS.md, and project.template.md. "
         "Please reinstall init-agents."
     )
 
@@ -101,7 +101,7 @@ def copy_agent_files(
     force: bool = False,
     bundle_root: Path | None = None,
 ) -> list[Path]:
-    """Copy bundled .agents/ files and AGENTS.md into target_dir.
+    """Copy bundled .agents/ files, AGENTS.md, and project.template.md into target_dir.
 
     Raises TargetConflictError if any target path already exists and force is False.
     Returns the list of relative paths written.
@@ -140,8 +140,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="init-agents",
         description=(
-            "Copy the bundled .agents directory and AGENTS.md into the "
-            "current working directory."
+            "Copy the bundled .agents directory, AGENTS.md, and project.template.md "
+            "into the current working directory."
         ),
     )
     parser.add_argument(

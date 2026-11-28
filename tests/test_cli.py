@@ -31,16 +31,22 @@ class InitAgentsCliTest(unittest.TestCase):
 
             self.assertGreater(len(copied), 0)
             self.assertTrue((target / "AGENTS.md").is_file())
+            self.assertTrue((target / "project.template.md").is_file())
+            self.assertFalse((target / "project.md").exists())
             self.assertTrue((target / ".agents" / "hooks.json").is_file())
             self.assertTrue((target / ".agents" / "hooks" / "guard_tools.py").is_file())
             self.assertTrue((target / ".agents" / "rules" / "safety.md").is_file())
-            self.assertTrue((target / ".agents" / "rules" / "project.md").is_file())
+            self.assertFalse((target / ".agents" / "rules" / "project.md").exists())
             self.assertTrue(
                 (target / ".agents" / "skills" / "kiro-sdd" / "SKILL.md").is_file()
             )
             self.assertEqual(
                 (target / "AGENTS.md").read_text(encoding="utf-8"),
                 (REPO_ROOT / "AGENTS.md").read_text(encoding="utf-8"),
+            )
+            self.assertEqual(
+                (target / "project.template.md").read_text(encoding="utf-8"),
+                (REPO_ROOT / "project.template.md").read_text(encoding="utf-8"),
             )
 
             all_copied = list(target.rglob("*"))
@@ -65,6 +71,8 @@ class InitAgentsCliTest(unittest.TestCase):
             target = Path(tmp)
             existing = target / "AGENTS.md"
             existing.write_text("custom content", encoding="utf-8")
+            project_config = target / "project.md"
+            project_config.write_text("my project config", encoding="utf-8")
 
             copy_agent_files(target, force=True)
 
@@ -72,6 +80,11 @@ class InitAgentsCliTest(unittest.TestCase):
                 existing.read_text(encoding="utf-8"),
                 (REPO_ROOT / "AGENTS.md").read_text(encoding="utf-8"),
             )
+            self.assertEqual(
+                project_config.read_text(encoding="utf-8"),
+                "my project config",
+            )
+            self.assertTrue((target / "project.template.md").is_file())
             self.assertTrue((target / ".agents" / "hooks.json").is_file())
 
     def test_cli_main_copies_into_cwd_and_rejects_second_run_without_force(self) -> None:
@@ -87,6 +100,8 @@ class InitAgentsCliTest(unittest.TestCase):
                 self.assertEqual(exit_code, 0)
                 self.assertEqual(stderr.getvalue(), "")
                 self.assertTrue((Path(tmp) / "AGENTS.md").is_file())
+                self.assertTrue((Path(tmp) / "project.template.md").is_file())
+                self.assertFalse((Path(tmp) / "project.md").exists())
                 self.assertTrue((Path(tmp) / ".agents" / "rules" / "safety.md").is_file())
 
                 stdout2 = io.StringIO()

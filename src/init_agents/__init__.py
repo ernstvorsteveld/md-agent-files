@@ -1,4 +1,4 @@
-"""Cross-platform CLI to copy bundled .agents files and AGENTS.md into the current directory."""
+"""Cross-platform CLI to copy bundled .agents files, AGENTS.md, and project.template.md into the current directory."""
 
 from __future__ import annotations
 

@@ -1,10 +1,10 @@
 # Agent Rules
 
-All project rules are organized by type under `.agents/rules/` and loaded below.
+Shared rules live under `.agents/rules/` and project-specific configuration lives in `project.md` at the project root.
 
 @[Safety & Operational Rules](.agents/rules/safety.md)
 @[Workflow Rules](.agents/rules/workflow.md)
-@[Project Configuration](.agents/rules/project.md)
+@[Project Configuration](project.md)
 @[Spec-Driven Development Rules](.agents/rules/sdd.md)
 @[Domain-Driven Design Rules](.agents/rules/ddd.md)
 @[Architecture & Hexagonal Rules](.agents/rules/architecture.md)
