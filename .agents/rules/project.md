@@ -28,7 +28,7 @@ All project-specific coordinates, paths, backing services, and dependencies live
 
 ## Project-Specific Approved Dependencies
 
-*(Supplements the stack defaults in `.agents/rules/java-gradle.md`; do not add or change without explicit approval per `.agents/rules/workflow.md`.)*
+*(Supplements the approved stack defaults; do not add or change without explicit approval.)*
 
 - **Production (`adapters.out` only)**: `org.mongodb:mongodb-driver-sync`
 - **Test only**: `testcontainers-mongodb`

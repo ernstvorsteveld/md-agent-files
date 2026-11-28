@@ -1,7 +1,5 @@
 # Testing & TDD Rules
 
-For the Java test stack (JUnit 5, AssertJ, Awaitility, REST Assured, ArchUnit, Testcontainers, WireMock, and test file paths/naming), see `.agents/rules/java-gradle.md`.
-
 1. **Test Only Through Inbound Boundaries**
    - **1A. Inbound Ports (`ports.in`)**
      - Write domain behavioral tests exclusively against `ports.in` interfaces.
@@ -22,7 +20,7 @@ For the Java test stack (JUnit 5, AssertJ, Awaitility, REST Assured, ArchUnit, T
 
 3. **Executable Specifications & Async Assertions**
    - Map every Kiro EARS acceptance criterion in `.kiro/specs/<capability-name>/requirements.md` 1-to-1 to expressive, behavior-focused tests.
-   - For asynchronous command handling (see `.agents/rules/command-handling.md`), wait for eventual state changes with an async polling assertion library — never use fixed sleeps.
+   - For asynchronous command handling, wait for eventual state changes with an async polling assertion library — never use fixed sleeps.
    - Reference the corresponding requirement ID where helpful for traceability.
 
 4. **Zero Code Mocking — Real Infrastructure & HTTP Stubbing**
@@ -32,5 +30,5 @@ For the Java test stack (JUnit 5, AssertJ, Awaitility, REST Assured, ArchUnit, T
    - For external HTTP APIs, stub the HTTP boundary over the wire.
 
 5. **Architecture Verification**
-   - Maintain an automated architecture test suite verifying the cycle-free hexagonal dependency rules defined in `.agents/rules/architecture.md` and the inbound-boundary test conventions above (every `ports.in` interface and HTTP controller has a matching test suite, behavioral tests live only at inbound boundaries, and tests do not call domain behavior methods directly).
+   - Maintain an automated architecture test suite verifying the cycle-free hexagonal dependency rules and the inbound-boundary test conventions above (every `ports.in` interface and HTTP controller has a matching test suite, behavioral tests live only at inbound boundaries, and tests do not call domain behavior methods directly).
    - Run architecture tests alongside `ports.in` and HTTP API tests on every change.

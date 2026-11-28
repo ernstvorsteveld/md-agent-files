@@ -1,21 +1,21 @@
 # Java 27 & Gradle Rules
 
-All reusable Java, Gradle, Spring Boot, OpenAPI Generator, JVM, and Java test-stack conventions live here. Project-specific coordinates (`<base-package>`, `<base-package-path>`, entry point class, database drivers, and Compose services) are defined in `.agents/rules/project.md`.
+All reusable Java, Gradle, Spring Boot, OpenAPI Generator, JVM, and Java test-stack conventions live here.
 
 ## Build & Toolchain
 
 - **Gradle Kotlin DSL**: Use `build.gradle.kts` and `settings.gradle.kts`.
 - **Java Version**: Target Java 27 via the Gradle Java toolchain (`JavaLanguageVersion.of(27)`).
 - **Strict Compiler Flags**: Compile all Java sources with UTF-8 encoding, `-Xlint:all`, `-Werror` (warnings fail the build), and `-parameters`.
-- **Approved Stack Dependencies** (see `.agents/rules/project.md` for project-specific DB/client dependencies; do not add or change without explicit approval per `.agents/rules/workflow.md`):
+- **Approved Stack Dependencies** (do not add or change without explicit approval):
   - Plugins: **`org.openapi.generator`** (generates Spring REST server stubs into `build/generated/openapi`), **`org.springframework.boot`** (`bootRun` / `bootJar`).
-  - Production (`adapters` only; `domain` and `ports` stay pure JDK 27): **`org.springframework.boot:spring-boot-dependencies`** (BOM), **`spring-boot-starter-web`**, **`spring-boot-starter-validation`**, plus project-specific outbound adapter libraries in `.agents/rules/project.md`.
-  - Test only (currently configured): **JUnit 5 (Jupiter)**, **AssertJ**, **ArchUnit**, **Testcontainers (`testcontainers-junit-jupiter` + project-specific modules in `.agents/rules/project.md`)**, **Awaitility**, **REST Assured**, **`spring-boot-starter-test`** (for `@SpringBootTest` HTTP integration tests only; never use Mockito per `.agents/rules/testing.md`).
+  - Production (`adapters` only; `domain` and `ports` stay pure JDK 27): **`org.springframework.boot:spring-boot-dependencies`** (BOM), **`spring-boot-starter-web`**, **`spring-boot-starter-validation`**, plus project-specific outbound adapter libraries.
+  - Test only (currently configured): **JUnit 5 (Jupiter)**, **AssertJ**, **ArchUnit**, **Testcontainers (`testcontainers-junit-jupiter` + project-specific modules)**, **Awaitility**, **REST Assured**, **`spring-boot-starter-test`** (for `@SpringBootTest` HTTP integration tests only; never use Mockito).
   - Test only (approved tools to add when a feature requires external systems, after asking): additional **Testcontainers** modules (e.g., Kafka) and **WireMock** (for external HTTP APIs).
 
 ## Project & Package Structure
 
-Single Gradle project under `<base-package>` (from `.agents/rules/project.md`). All production code lives under `src/main/java/<base-package-path>/` in 4 top-level packages (see `.agents/rules/architecture.md` for the generic directory structure, layer responsibilities, and dependency rules):
+Single Gradle project under `<base-package>`. All production code lives under `src/main/java/<base-package-path>/` in 4 top-level packages:
 
 - `<base-package>.domain`
   - `<base-package>.domain.model` (depends only on `domain.model` and the JDK)
@@ -76,15 +76,13 @@ Single Gradle project under `<base-package>` (from `.agents/rules/project.md`). 
 
 ## Spring Boot & Application Entry Point
 
-- **Composition Root**: Place the runnable Spring Boot entry point (`@SpringBootApplication`, defined in `.agents/rules/project.md`) at `<base-package>` (outside `domain`, `ports`, `application`, and `adapters`).
+- **Composition Root**: Place the runnable Spring Boot entry point (`@SpringBootApplication`) at `<base-package>` (outside `domain`, `ports`, `application`, and `adapters`).
 - **Explicit Bean Wiring**: Wire concrete `application` and `adapters.out` beans explicitly via `@Bean` methods in the composition root—never place `@Service`, `@Component`, or `@Repository` annotations in `domain`, `ports`, `application`, or `adapters.out`. For `adapters.in.rest` controllers, either annotate with `@RestController` (injecting `@Bean`-wired `ports.in` ports via constructor) or register via `@Bean` without duplicate component scanning—never both.
 - **Externalized Configuration**: Configure runtime settings (e.g., `server.port`, database URI and database name) in `src/main/resources/application.properties` (overridable via environment variables or command-line properties).
 - **Runnable via Gradle**: Use the `org.springframework.boot` Gradle plugin so the application can be started locally with `./gradlew bootRun` and packaged with `./gradlew bootJar`.
-- **Strict Spring Isolation**: Spring Boot types and annotations are permitted only in the composition root (`<base-package>` entry point/config) and `adapters.in.rest` (see `.agents/rules/architecture.md` for layer dependency rules).
+- **Strict Spring Isolation**: Spring Boot types and annotations are permitted only in the composition root (`<base-package>` entry point/config) and `adapters.in.rest`.
 
 ## Testing Stack & ArchUnit
-
-Implements the language-agnostic testing rules in `.agents/rules/testing.md` using the Java test stack:
 
 - **Test Package Layout & Naming**:
   - **Inbound port tests**: `src/test/java/<base-package-path>/ports/in/<InboundPortName>Test.java` (at least one dedicated test class per `ports.in` interface), sharing Testcontainers lifecycle and real adapter wiring via `InboundPortTestSupport.java` with per-test database isolation.
@@ -95,14 +93,12 @@ Implements the language-agnostic testing rules in `.agents/rules/testing.md` usi
   - For asynchronous command handling, use **Awaitility** to wait for eventual state changes — never use `Thread.sleep(...)`.
 - **Zero Code Mocking**:
   - Never mock Java classes or interfaces (no **Mockito** or other mocking frameworks, and no hand-written fakes bypassing real adapters).
-  - Use **Testcontainers** for standard infrastructure and **WireMock** for external HTTP APIs (only add additional Testcontainers modules or WireMock dependencies to Gradle when needed, with explicit user approval per `.agents/rules/workflow.md`).
+  - Use **Testcontainers** for standard infrastructure and **WireMock** for external HTTP APIs (only add additional Testcontainers modules or WireMock dependencies to Gradle when needed, with explicit user approval).
 - **ArchUnit Verification**:
-  - Maintain an **ArchUnit** test suite enforcing all hexagonal dependency rules from `.agents/rules/architecture.md` (including verifying `adapters.out` has no dependency on `<base-package>.api..` or `org.springframework..`).
+  - Maintain an **ArchUnit** test suite enforcing all hexagonal dependency rules (including verifying `adapters.out` has no dependency on `<base-package>.api..` or `org.springframework..`).
   - Include ArchUnit checks over `src/test` verifying behavioral tests reside under `<base-package>.ports.in..` or `<base-package>.adapters.in.rest..` (architecture tests under `<base-package>.architecture..`), every `ports.in` interface has a matching `<InboundPortName>Test`, every HTTP REST controller has a matching `<ControllerName>Test`, and tests do not call domain behavior/evaluation methods directly (never mask empty test scans with `allowEmptyShould(true)`).
 
 ## Docker & JVM Containerization
-
-Implements the language-agnostic container rules in `.agents/rules/docker.md` for Java 27 / Gradle:
 
 - **Multi-stage `Dockerfile`**:
   - Build stage uses a pinned Java 27 JDK image to build the Spring Boot executable JAR (`./gradlew bootJar --no-daemon`).
@@ -111,4 +107,4 @@ Implements the language-agnostic container rules in `.agents/rules/docker.md` fo
   - Copy Gradle wrapper and build scripts (`gradlew`, `gradle/`, `build.gradle.kts`, `settings.gradle.kts`) before `src/` so dependency layers stay cached.
   - Exclude `build/` and `.gradle/` in `.dockerignore`.
 - **JVM `ENTRYPOINT`**: Use exec form (`ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75.0", "-jar", "/app/app.jar"]`) so `SIGTERM` reaches the JVM directly for graceful shutdown.
-- **Local run with Compose DB**: Run `./gradlew bootRun` against `docker compose up <db-service>` (from `.agents/rules/project.md`).
+- **Local run with Compose DB**: Run `./gradlew bootRun` against `docker compose up <db-service>`.

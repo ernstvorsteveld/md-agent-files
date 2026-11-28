@@ -12,7 +12,7 @@ Never write tests or production code for a capability until all three Kiro spec 
 
 2. **Design** (`.kiro/specs/<capability-name>/design.md`)
    - Maps requirements to the DDD/Hexagonal architecture: Ubiquitous Language, `domain` core model & invariants, `ports.in` / `ports.out` contracts, `application` orchestration, `adapters.in` / `adapters.out`, error handling, and inbound-boundary + architecture test mapping.
-   - **Gate**: Present `design.md` and wait for explicit user approval before moving on (when an HTTP REST API is involved, also update and obtain explicit user approval for `<openapi-spec>` per `.agents/rules/openapi.md` and `.agents/rules/project.md` before writing `tasks.md`).
+   - **Gate**: Present `design.md` and wait for explicit user approval before moving on (when an HTTP REST API is involved, also update and obtain explicit user approval for `<openapi-spec>` before writing `tasks.md`).
 
 3. **Tasks** (`.kiro/specs/<capability-name>/tasks.md`)
    - Ordered, incremental TDD implementation checklist (`- [ ] 1.`, `- [ ] 1.1`), where every task references the requirement IDs it satisfies (e.g., `_Requirements: 1.1, 1.2_`).

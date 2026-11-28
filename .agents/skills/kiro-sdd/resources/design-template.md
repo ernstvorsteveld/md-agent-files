@@ -6,7 +6,7 @@
 
 ## Architecture & Layer Mapping
 
-*(Map these layers to the project's concrete package layout per `.agents/rules/project.md` and `.agents/rules/java-gradle.md`.)*
+*(Map these layers to the project's concrete package layout.)*
 
 ### Domain Core (`domain`)
 - **Domain Model (`domain.model`)**:
@@ -34,8 +34,6 @@
 | 1.2 | <Invalid input or state> | <Exception / result> |
 
 ## Testing Strategy
-
-*(Follow `.agents/rules/testing.md` and `.agents/rules/java-gradle.md`.)*
 
 - **Inbound Boundary Tests Only**:
   - **Inbound Ports (`ports.in`)**: Expressive tests mapped 1-to-1 to every EARS criterion (`1.1`, `1.2`, ...) invoking `ports.in` exclusively (using async polling assertions for async command handling; never fixed sleeps). No isolated unit tests and no code mocking.

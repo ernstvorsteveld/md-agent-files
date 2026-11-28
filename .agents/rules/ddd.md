@@ -1,6 +1,6 @@
 # Domain-Driven Design (DDD) Rules
 
-All domain modeling under `domain` and port design under `ports` must follow these strategic and tactical DDD principles. For Java 27 type-modeling idioms (`record`s, compact constructors, `equals`/`hashCode`, `java.time`), see `.agents/rules/java-gradle.md`.
+All domain modeling under `domain` and port design under `ports` must follow these strategic and tactical DDD principles.
 
 ## Strategic Design
 
@@ -30,7 +30,7 @@ All domain modeling under `domain` and port design under `ports` must follow the
 
 - **Domain Events**
   - Model as immutable types named in the **past tense** (e.g., `TaskCreated`, `TaskCompleted`) carrying typed Value Objects and an explicit occurrence timestamp.
-  - Represent meaningful business facts that occurred within the domain (with `CommandStoredEvent` in `.agents/rules/command-handling.md` as the sole explicit pipeline event exception).
+  - Represent meaningful business facts that occurred within the domain (with `CommandStoredEvent` as the sole explicit pipeline event exception).
 
 - **Factories & Reconstitution**
   - Use expressive static creation methods (`create(...)`) when creation enforces domain rules or raises initial Domain Events.
@@ -42,7 +42,7 @@ All domain modeling under `domain` and port design under `ports` must follow the
 ## Repositories & Application Layer Boundary
 
 - **Repository per Aggregate Root (`ports.out`)**: Define repository interfaces only for Aggregate Roots, using domain collection terminology (`save`, `findById`, etc.). Never expose SQL, ORM, or transport abstractions in `ports.out`.
-- **Thin Application Services (`application`)**: Follow the 1-to-1 `ports.in` -> `application` rule (see `.agents/rules/architecture.md`). Command intake services validate via `domain.model`, persist the command, and publish `CommandStoredEvent` (see `.agents/rules/command-handling.md`); async command handlers and queries orchestrate a single operation (load aggregate(s) via `ports.out` -> invoke domain behavior -> persist via `ports.out` -> publish business domain events). Keep business rules and invariant checks out of `application`.
+- **Thin Application Services (`application`)**: Follow the 1-to-1 `ports.in` -> `application` rule. Command intake services validate via `domain.model`, persist the command, and publish `CommandStoredEvent`; async command handlers and queries orchestrate a single operation (load aggregate(s) via `ports.out` -> invoke domain behavior -> persist via `ports.out` -> publish business domain events). Keep business rules and invariant checks out of `application`.
 
 ## DDD Anti-Patterns to Reject
 

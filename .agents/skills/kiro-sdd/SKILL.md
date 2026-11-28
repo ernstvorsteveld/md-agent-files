@@ -8,7 +8,7 @@ description: >-
 
 # Kiro Spec-Driven Development Runbook
 
-Follow this 4-phase workflow strictly for every capability. Never skip an approval gate. For Java 27 / Gradle package paths and test tooling, see `.agents/rules/java-gradle.md`.
+Follow this 4-phase workflow strictly for every capability. Never skip an approval gate.
 
 ## Directory Convention
 
@@ -43,15 +43,15 @@ Specs are organized as **living domain capabilities** under `.kiro/specs/`, shar
 ## Phase 2: Design (`design.md`)
 
 1. Use the template in [design-template.md](./resources/design-template.md).
-2. Map each requirement onto the hexagonal architecture (see `.agents/rules/architecture.md` and `.agents/rules/java-gradle.md`):
-   - **Ubiquitous Language & Domain Core** (`domain.model` & `domain.services`): aggregates, entities, value objects, domain invariants, domain events (including `CommandId` / `CommandStoredEvent` per `.agents/rules/command-handling.md`), domain exceptions, and pure domain services.
+2. Map each requirement onto the hexagonal architecture:
+   - **Ubiquitous Language & Domain Core** (`domain.model` & `domain.services`): aggregates, entities, value objects, domain invariants, domain events (including `CommandId` / `CommandStoredEvent`), domain exceptions, and pure domain services.
    - **Ports** (`ports.in` & `ports.out`): inbound use-case/query interfaces, commands/queries (with `pageNumber`/`pageSize` on collection queries), outbound SPI/repository interfaces.
-   - **Application Services** (`application`): 1-to-1 use-case/query implementations of `ports.in` and dedicated async command handlers (orchestration only, following `.agents/rules/command-handling.md`).
+   - **Application Services** (`application`): 1-to-1 use-case/query implementations of `ports.in` and dedicated async command handlers (orchestration only).
    - **Adapters** (`adapters.in` & `adapters.out`): driving adapters (e.g., `adapters.in.rest` implementing generated OpenAPI interfaces) and driven adapters (persistence, async event bus, external clients).
-   - **Testing Strategy**: 1-to-1 mapping from EARS criteria to expressive inbound-boundary tests (`ports.in` and, for HTTP APIs, `adapters.in.rest` HTTP API tests; eventual async assertions with no fixed sleeps; no isolated unit tests, no code mocking; containerized infrastructure and wire-level HTTP stubs), plus automated architecture boundary checks (see `.agents/rules/testing.md` and `.agents/rules/java-gradle.md`).
+   - **Testing Strategy**: 1-to-1 mapping from EARS criteria to expressive inbound-boundary tests (`ports.in` and, for HTTP APIs, `adapters.in.rest` HTTP API tests; eventual async assertions with no fixed sleeps; no isolated unit tests, no code mocking; containerized infrastructure and wire-level HTTP stubs), plus automated architecture boundary checks.
 3. Verify zero dependency cycles (`adapters -> ports -> domain.model`; `application -> ports + domain core`).
 4. **Approval Gate**: Present `design.md` and ask the user for explicit approval before moving on.
-5. **OpenAPI Contract Gate (if HTTP REST API is involved)**: Update `<openapi-spec>` (contract-first per `.agents/rules/openapi.md` and `.agents/rules/project.md`) and obtain explicit user approval before writing `tasks.md`.
+5. **OpenAPI Contract Gate (if HTTP REST API is involved)**: Update `<openapi-spec>` (contract-first) and obtain explicit user approval before writing `tasks.md`.
 
 ---
 
@@ -72,11 +72,11 @@ Specs are organized as **living domain capabilities** under `.kiro/specs/`, shar
 
 For each unchecked task in `tasks.md`, strictly in order:
 
-1. **Plan**: Briefly state the files to create/edit for the task (per `.agents/rules/workflow.md`).
-2. **Red**: Write the failing inbound-boundary test(s) corresponding to the referenced EARS acceptance criteria (see `.agents/rules/testing.md` and `.agents/rules/java-gradle.md`).
+1. **Plan**: Briefly state the files to create/edit for the task.
+2. **Red**: Write the failing inbound-boundary test(s) corresponding to the referenced EARS acceptance criteria.
 3. **Green**: Write the minimal production code (and update `<http-examples-doc>` when HTTP endpoints change) to make the test(s) pass.
 4. **Refactor**: Clean up design/readability while keeping all tests green.
-5. **Verify**: Ask the user for permission before running test commands (per `.agents/rules/safety.md`).
+5. **Verify**: Ask the user for permission before running test commands.
 6. **Check Off**: Update `- [ ]` to `- [x]` in `.kiro/specs/<capability-name>/tasks.md`.
 7. **Sync Glossary**: Ensure any new or refined domain terms are captured in `.kiro/specs/glossary.md`.
 
