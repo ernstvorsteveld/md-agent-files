@@ -9,9 +9,9 @@ All project-specific coordinates, paths, backing services, and dependencies live
 - **Base package (`<base-package>`)**: `<com.example.myproject>`
 - **Base package path (`<base-package-path>`)**: `<com/example/myproject>`
 - **Application entry point**: `<com.example.myproject.MyProjectApplication>`
-- **Generated OpenAPI packages**:
-  - `<com.example.myproject.api>` (API interfaces)
-  - `<com.example.myproject.api.model>` (request/response DTOs)
+- **Generated OpenAPI packages** *(derived from `<base-package>`)*:
+  - `<base-package>.api` (API interfaces)
+  - `<base-package>.api.model` (request/response DTOs)
 
 ## API & Documentation Paths
 

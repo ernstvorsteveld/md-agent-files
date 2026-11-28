@@ -1,20 +1,10 @@
 # OpenAPI & REST Adapter Rules
 
-- **Contract-First OpenAPI**: HTTP REST APIs are specified in `<openapi-spec>` (OpenAPI 3.x).
-- **Payload Naming Convention**:
-  - Every request payload schema must end with `RequestPayload` (e.g., `CreateTaskRequestPayload`, `UpdateTaskRequestPayload`).
-  - Every response payload schema must end with `ResponsePayload` (e.g., `TaskResponsePayload`, `ErrorResponsePayload`).
-  - Collection/array responses must never be raw arrays: wrap them in a plural-named schema ending with `ResponsePayload` (e.g., `TasksResponsePayload`) that contains the resulting objects, the query parameters used, and the number of objects returned in the payload (`count`).
-  - All error responses across all endpoints must use the uniform `ErrorResponsePayload` schema containing an `errors` list where each item has `errorCode`, `timestamp` (`date-time`), and `errorDescription`.
-- **Command HTTP Responses (All Non-`GET` / Non-`OPTIONS` Endpoints)**:
-  - All `POST`, `PUT`, `PATCH`, and `DELETE` endpoints must return `202 Accepted` with `CommandAcceptedResponsePayload` (`commandId`, `timestamp`) for valid input, or `4xx` / `5xx` with `ErrorResponsePayload`.
-- **Generated Server Stubs Outside `./src`**:
-  - Generate server stub interfaces and transport DTOs from the OpenAPI spec into the build output directory (never under `./src`).
-- **Driving Adapter Implementation (`adapters.in`)**:
-  - Hand-written REST controllers live in `adapters.in.rest` and implement the generated API interfaces.
-  - Controllers act as an Anti-Corruption Layer (ACL): translate between generated REST DTOs and `domain.model` / `ports.in` commands & queries, then delegate to `ports.in`.
-- **Strict Isolation**:
-  - Generated OpenAPI types and web framework types are restricted to `adapters.in.rest` and the composition root.
-- **HTTP `curl` Examples (`<http-examples-doc>`)**:
-  - Maintain all `curl` statements for the project's HTTP endpoints in `<http-examples-doc>`.
-  - Whenever an HTTP endpoint or payload is added or modified in `<openapi-spec>`, add or update its corresponding `curl` statement in `<http-examples-doc>`.
+- **Contract-First**: Specify HTTP REST APIs in `<openapi-spec>` (OpenAPI 3.x).
+- **Payloads**:
+  - Requests end with `RequestPayload` (`CreateTaskRequestPayload`); responses end with `ResponsePayload` (`TaskResponsePayload`, `ErrorResponsePayload`).
+  - Wrap collections in plural `*ResponsePayload` (`TasksResponsePayload`) containing items, query params used, and `count` (never raw arrays). Every collection/list/search endpoint accepts `pageNumber` (0-based, default `0`) and `pageSize` (default `20`).
+  - All errors use `ErrorResponsePayload` with `errors`: `[{ errorCode, timestamp (date-time), errorDescription }]`.
+- **Commands**: All `POST`, `PUT`, `PATCH`, `DELETE` (non-`GET`/non-`OPTIONS`) endpoints return `202 Accepted` with `CommandAcceptedResponsePayload` (`commandId`, `timestamp`) or `4xx`/`5xx` with `ErrorResponsePayload`.
+- **Stubs & Controllers**: Generate server stub interfaces/DTOs into build output (never `./src`). Hand-written `adapters.in.rest` controllers implement generated interfaces, translate DTOs <-> `domain.model`/`ports.in` (ACL), and delegate to `ports.in`. Restrict generated OpenAPI and web framework types to `adapters.in.rest` and composition root.
+- **Examples**: Maintain all endpoint `curl` examples in `<http-examples-doc>`, updating it with every `<openapi-spec>` change.

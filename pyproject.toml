@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "init-agents"
-version = "0.1.4"
+version = "0.1.5"
 description = "Copy the .agents directory, AGENTS.md, and project.template.md into the current working directory."
 readme = "README.md"
 requires-python = ">=3.10"

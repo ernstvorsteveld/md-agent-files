@@ -8,15 +8,17 @@ description: >-
 
 # Kiro Spec-Driven Development Runbook
 
-Follow this 4-phase workflow strictly for every capability. Never skip an approval gate.
+Follow this 3-phase spec gate followed by Phase 4 TDD execution strictly for every capability. Never skip an approval gate.
 
 ## Directory Convention
 
 Specs are organized as **living domain capabilities** under `.kiro/specs/`, sharing a single Ubiquitous Language glossary:
 
 ```text
+docs/
+└── glossary.md              # Shared Ubiquitous Language across all capabilities
+
 .kiro/specs/
-├── glossary.md              # Shared Ubiquitous Language across all capabilities
 └── <capability-name>/
     ├── requirements.md      # Phase 1: User stories + EARS acceptance criteria
     ├── design.md            # Phase 2: DDD model, ports, application, adapters, test mapping
@@ -72,13 +74,13 @@ Specs are organized as **living domain capabilities** under `.kiro/specs/`, shar
 
 For each unchecked task in `tasks.md`, strictly in order:
 
-1. **Plan**: Briefly state the files to create/edit for the task.
+1. **Plan**: State the exact files to create/edit and obtain explicit user permission before making changes.
 2. **Red**: Write the failing inbound-boundary test(s) corresponding to the referenced EARS acceptance criteria.
 3. **Green**: Write the minimal production code (and update `<http-examples-doc>` when HTTP endpoints change) to make the test(s) pass.
 4. **Refactor**: Clean up design/readability while keeping all tests green.
 5. **Verify**: Ask the user for permission before running test commands.
 6. **Check Off**: Update `- [ ]` to `- [x]` in `.kiro/specs/<capability-name>/tasks.md`.
-7. **Sync Glossary**: Ensure any new or refined domain terms are captured in `.kiro/specs/glossary.md`.
+7. **Sync Glossary**: Ensure any new or refined domain terms are captured in `docs/glossary.md`.
 
 ---
 
@@ -87,7 +89,7 @@ For each unchecked task in `tasks.md`, strictly in order:
 When behavior changes or a bug reveals an undocumented rule:
 
 1. **Locate the owning capability** under `.kiro/specs/<capability-name>/` (never duplicate the same invariant in a second capability).
-2. **Update `requirements.md` in place** (keep existing EARS IDs stable or mark obsolete ones `*(Retired)*` by default; remove and renumber cleanly when requested, syncing all references), sync `.kiro/specs/glossary.md` if terms changed, and obtain user approval.
+2. **Update `requirements.md` in place** (keep existing EARS IDs stable or mark obsolete ones `*(Retired)*` by default; remove and renumber cleanly when requested, syncing all references), sync `docs/glossary.md` if terms changed, and obtain user approval.
 3. **Update `design.md` (and `<openapi-spec>` if HTTP contracts change) in place** if domain types, ports, or adapters change, and obtain user approval.
 4. **Append an incremental TDD section** to `tasks.md` referencing the added/changed requirement IDs, and obtain user approval.
 5. **Execute via outside-in TDD** through `ports.in` (and `adapters.in.rest` HTTP API tests, when applicable), updating or retiring the corresponding tests (and `<http-examples-doc>` if HTTP endpoints changed).

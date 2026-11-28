@@ -4,10 +4,6 @@
 
 <Brief summary of the domain problem, bounded context, and goal of this capability.>
 
-## Glossary
-
-All shared domain terminology is maintained in [glossary.md](../glossary.md). Add any new Ubiquitous Language terms for this capability there so all specs share one vocabulary.
-
 ## Requirements
 
 ### Requirement 1: <Short Capability Title>

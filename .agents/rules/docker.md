@@ -1,23 +1,16 @@
 # Docker & Compose Rules
 
-Keep all containerization files (`Dockerfile`, `.dockerignore`, `compose.yaml`) at the project root, completely separate from `src/`.
+Keep `Dockerfile`, `.dockerignore`, and `compose.yaml` at the project root, outside `src/`.
 
 ## `Dockerfile`
 
-- **Multi-stage build**:
-  - Build stage uses a pinned build-toolchain image to produce the runnable artifact.
-  - Runtime stage uses a minimal pinned runtime image (never ship build toolchains, build caches, or source code in the final image).
-- **Layer caching & `.dockerignore`**:
-  - Copy build descriptor/dependency files before `src/` so dependency layers stay cached.
-  - Maintain a `.dockerignore` excluding build output/cache directories, `.git/`, `.agents/`, `.kiro/`, and IDE files.
-- **Non-root user**: Create and switch to a dedicated non-root user (`USER app`) in the runtime stage.
-- **Exec-form `ENTRYPOINT`**: Use exec form so `SIGTERM` reaches the application process directly for graceful shutdown.
-- **Externalized config only**: Never bake secrets or environment-specific settings into the image; pass runtime settings via environment variables.
+- **Multi-stage**: Pinned build-toolchain image -> minimal pinned runtime image (no toolchains, caches, or source).
+- **Caching & `.dockerignore`**: Copy build/dependency descriptors before `src/`; exclude build/cache dirs, `.git/`, `.agents/`, `.kiro/`, and IDE files.
+- **Non-root & signals**: Switch to non-root `USER app`; use exec-form `ENTRYPOINT` for `SIGTERM` handling.
+- **Config**: Pass runtime config via env vars; never bake secrets or env-specific settings.
 
-## `compose.yaml` (Docker Compose)
+## `compose.yaml`
 
-- **Modern Compose spec**: Use `compose.yaml` with no deprecated top-level `version:` key.
-- **Pinned image versions**: Pin every infrastructure image to an explicit version matching integration tests (never `:latest`).
-- **Healthchecks & startup ordering**: Define `healthcheck` on backing services and configure `depends_on` with `condition: service_healthy`.
-- **Named volumes**: Persist local infrastructure data in named volumes so state survives restarts and can be reset cleanly with `docker compose down -v`.
-- **Local developer workflow**: Support both `docker compose up --build` (full stack) and `docker compose up <db-service>` (backing infrastructure exposed locally for inspection or local app runs).
+- Modern spec (no top-level `version:`), explicit pinned image versions matching tests (never `:latest`).
+- Define `healthcheck` on backing services and `depends_on: { condition: service_healthy }`.
+- Use named volumes (`docker compose down -v` resets state); support `docker compose up --build` and `docker compose up <db-service>`.
