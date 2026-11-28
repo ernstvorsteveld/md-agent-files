@@ -4,13 +4,14 @@ build-backend = "hatchling.build"
 
 [project]
 name = "init-agents"
-version = "0.1.7"
+version = "0.2.0"
 description = "Copy the .agents directory, AGENTS.md, and project.template.md into the current working directory."
 readme = "README.md"
 requires-python = ">=3.10"
 
 [project.scripts]
 init-agents = "init_agents.cli:main"
+update-agents = "init_agents.update:main"
 
 [tool.hatch.build]
 ignore-vcs = true

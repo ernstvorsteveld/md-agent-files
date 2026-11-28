@@ -106,6 +106,16 @@ After running `init-agents`, create `project.md` in the root of your project (fo
   init-agents --version
   ```
 
+### Updating `AGENTS.md` with `extras.md`
+
+To add project-specific lines (for example `@[Java 27 & Gradle Rules](.agents/rules/java-gradle.md)`) that survive overwriting bundled files with `init-agents --force`, place those lines in `extras.md` at your project root and run:
+
+```sh
+update-agents
+```
+
+`update-agents` recreates `AGENTS.md` from the bundled base `AGENTS.md` plus any lines from `extras.md` not already present in `AGENTS.md`. It is idempotent (safe to run repeatedly) and succeeds with the base `AGENTS.md` if `extras.md` is missing.
+
 ## Uninstall
 
 ```sh
