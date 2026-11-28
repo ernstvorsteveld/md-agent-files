@@ -4,12 +4,6 @@
 
 All project-specific coordinates, paths, backing services, and dependencies live in `project.md`.
 
-## Language & Stack
-
-- **Language & Toolchain**: '<name of language and toolchain>'
-
-'<agent file of choice>'
-
 ## Identity & Package Coordinates
 
 - **Base package (`<base-package>`)**: `<com.example.myproject>`
