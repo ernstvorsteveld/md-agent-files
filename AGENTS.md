@@ -10,6 +10,5 @@ Shared rules live under `.agents/rules/` and project-specific configuration live
 @[Architecture & Hexagonal Rules](.agents/rules/architecture.md)
 @[Command Handling & Persistence Rules](.agents/rules/command-handling.md)
 @[OpenAPI & REST Adapter Rules](.agents/rules/openapi.md)
-@[Java 27 & Gradle Rules](.agents/rules/java-gradle.md)
 @[Testing & TDD Rules](.agents/rules/testing.md)
 @[Docker & Compose Rules](.agents/rules/docker.md)
