@@ -22,7 +22,7 @@ Never write tests or production code for a capability until all three Kiro spec 
 
 - **Organize by Domain Capability**: Group specs under `.kiro/specs/<capability-name>/` by lasting domain capability (e.g., `task-lifecycle`, `task-execution`), never by one-off tickets or PRs.
 - **Single Source of Truth per Rule**: Each domain invariant or capability rule is owned by exactly one `requirements.md`; never duplicate or contradict requirements across two capability specs.
-- **Shared Ubiquitous Language**: Maintain all domain terminology in a single shared `.kiro/specs/glossary.md` referenced by every capability spec.
+- **Shared Ubiquitous Language**: Maintain all domain terminology in a single shared `docs/glossary.md`. Add any new or refined Ubiquitous Language terms for a capability there so all specs share one vocabulary; do not repeat a `## Glossary` section inside individual `requirements.md` files.
 - **Update In Place on Change or Bug Fix**: When existing behavior changes or a bug reveals an undocumented rule, update the owning capability's `requirements.md` (and `design.md` / `<openapi-spec>` if architecture or HTTP contracts change) in place with user approval, append a new incremental TDD section to `tasks.md`, and update the corresponding `ports.in` (and REST API, when applicable) tests.
 - **Clean Requirement IDs**: Keep existing EARS IDs stable (or mark obsolete ones `*(Retired)*`) by default; remove obsolete criteria and renumber cleanly when requested, always syncing matching ID references in `design.md`, `tasks.md`, and `ports.in` / REST API tests.
 
