@@ -6,6 +6,7 @@ from contextlib import redirect_stderr, redirect_stdout
 import io
 import os
 from pathlib import Path
+import re
 import tempfile
 import unittest
 
@@ -13,6 +14,13 @@ from init_agents import __version__
 from init_agents.cli import TargetConflictError, copy_agent_files, main
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+def _read_expected_version() -> str:
+    content = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    match = re.search(r'^version\s*=\s*"([^"]+)"', content, re.MULTILINE)
+    assert match is not None, "Could not find version in pyproject.toml"
+    return match.group(1)
 
 
 class InitAgentsCliTest(unittest.TestCase):
@@ -104,12 +112,14 @@ class InitAgentsCliTest(unittest.TestCase):
             copy_agent_files(REPO_ROOT, force=True, bundle_root=REPO_ROOT)
 
     def test_version_flag(self) -> None:
+        expected_version = _read_expected_version()
+        self.assertEqual(__version__, expected_version)
         stdout = io.StringIO()
         with redirect_stdout(stdout):
             with self.assertRaises(SystemExit) as ctx:
                 main(["--version"])
         self.assertEqual(ctx.exception.code, 0)
-        self.assertIn(__version__, stdout.getvalue())
+        self.assertIn(expected_version, stdout.getvalue())
 
 
 if __name__ == "__main__":

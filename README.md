@@ -76,7 +76,7 @@ A standard install bundles a snapshot of `.agents/` and `AGENTS.md`. If you edit
 
 - **Reinstall** to pick up the updated snapshot:
   ```sh
-  uv tool install --reinstall /path/to/md-agent-files
+  uv tool install --force --reinstall /path/to/md-agent-files
   # or: pipx install --force /path/to/md-agent-files
   ```
 - **Or install in editable mode** so `init-agents` always copies the latest files live from this repository:
