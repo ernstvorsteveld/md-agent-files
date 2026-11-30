@@ -35,8 +35,9 @@
 
 ## Testing Strategy
 
-- **Inbound Boundary Tests Only**:
-  - **Inbound Ports (`ports.in`)**: Expressive tests mapped 1-to-1 to every EARS criterion (`1.1`, `1.2`, ...) invoking `ports.in` exclusively (using async polling assertions for async command handling; never fixed sleeps). No isolated unit tests and no code mocking.
+- **Inbound Boundary Tests (Default)**:
+  - **Inbound Ports (`ports.in`)**: Expressive tests mapped 1-to-1 to every EARS criterion (`1.1`, `1.2`, ...) invoking `ports.in` exclusively (using async polling assertions for async command handling; never fixed sleeps). No isolated unit tests by default and no code mocking.
+  - **Complex Pure Domain Unit Tests** *(optional—only when genuinely complex pure domain logic exists)*: <List specific `domain` types/rules justifying isolated pure unit tests for approval, or `None`>
   - **HTTP APIs (`adapters.in.rest`)** *(if applicable)*: HTTP API tests verifying status codes (`200`, `202`, `4xx`, `5xx`), payloads, query parameters, and `ErrorResponsePayload` over real HTTP.
 - **Real Wiring & External Systems**: Wire real `application`, `domain` core, and `adapters.out`.
   - Standard infrastructure (databases, message brokers, etc.): real containerized instances (list containers needed, or `None`).

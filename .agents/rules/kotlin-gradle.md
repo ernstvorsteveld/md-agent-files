@@ -1,10 +1,10 @@
 # Kotlin & Gradle Rules
 
-Kotlin/Gradle/Spring/ArchUnit/JVM conventions implementing `architecture.md`, `openapi.md`, `testing.md`, and `docker.md` (with project-specific coordinates in `project.md`).
+Kotlin/Gradle/Spring/ArchUnit/JVM conventions implementing `architecture.md`, `openapi.md`, `testing.md`, and `docker.md` (with project-specific coordinates and versions in `project.md`).
 
 ## Build, Dependencies & Packages
 
-- **Gradle Kotlin DSL** (`build.gradle.kts`, `settings.gradle.kts`), **Kotlin 2.x on JVM 21** (`kotlin { jvmToolchain(21) }`), UTF-8, `allWarningsAsErrors = true` (scope away from generated OpenAPI code if it emits warnings), `-Xjsr305=strict`.
+- **Gradle Kotlin DSL** (`build.gradle.kts`, `settings.gradle.kts`), **Kotlin `<language-version>` on JVM `<jvm-version>`** (`kotlin { jvmToolchain(<jvm-version>) }`, declared in `project.md`), UTF-8, `allWarningsAsErrors = true` (scope away from generated OpenAPI code if it emits warnings), `-Xjsr305=strict`.
 - **Approved Stack** (never add/change without explicit approval):
   - Plugins: `org.jetbrains.kotlin.jvm`, `org.jetbrains.kotlin.plugin.spring` (`adapters.in.rest` and composition root only), `org.openapi.generator` (`outputDir = build/generated/openapi`), `org.springframework.boot` (`bootRun`/`bootJar`).
   - Prod (`adapters` only; `domain`/`ports`/`application` stay pure Kotlin stdlib + JDK `java.time`): `kotlin-stdlib`, `spring-boot-dependencies` BOM, `spring-boot-starter-web`, `spring-boot-starter-validation`, `com.fasterxml.jackson.module:jackson-module-kotlin` (adapters only), + project outbound libs from `project.md`.
@@ -28,12 +28,12 @@ Kotlin/Gradle/Spring/ArchUnit/JVM conventions implementing `architecture.md`, `o
 
 ## Testing Stack & ArchUnit
 
-- `src/test/kotlin/<base-package-path>/ports/in/<InboundPortName>Test.kt` (`InboundPortTestSupport.kt` with shared Testcontainers/wiring + per-test DB isolation), `adapters/in/rest/<ControllerName>Test.kt` (REST Assured + `@SpringBootTest(webEnvironment = RANDOM_PORT)`), `architecture/`.
+- `src/test/kotlin/<base-package-path>/ports/in/<InboundPortName>Test.kt` (`InboundPortTestSupport.kt` with shared Testcontainers/wiring + per-test DB isolation), `adapters/in/rest/<ControllerName>Test.kt` (REST Assured + `@SpringBootTest(webEnvironment = RANDOM_PORT)`), `architecture/`, and optional `domain/.../*Test.kt` *only* for approved complex pure domain logic (pure Kotlin/JDK, zero mocks/adapters/Spring).
 - Map EARS 1-to-1 with JUnit 5 (`@Nested`, `@DisplayName`), AssertJ, Awaitility (never `Thread.sleep(...)`); zero Mockito/MockK/fakes.
-- **ArchUnit**: Enforce hexagonal dependencies (allowing `kotlin..` and `org.jetbrains.annotations..` alongside `java..` in `domain`, `ports`, and `application`; keeping `adapters.out` free of `<base-package>.api..` and `org.springframework..`) and `src/test` rules (behavioral tests only in `ports.in..`/`adapters.in.rest..`, architecture tests in `architecture..`, matching `<InboundPortName>Test` & `<ControllerName>Test`, no direct domain behavior calls, never `allowEmptyShould(true)`).
+- **ArchUnit**: Enforce hexagonal dependencies (allowing `kotlin..` and `org.jetbrains.annotations..` alongside `java..` in `domain`, `ports`, and `application`; keeping `adapters.out` free of `<base-package>.api..` and `org.springframework..`) and `src/test` rules (behavioral tests in `ports.in..`/`adapters.in.rest..`, plus `domain..` only for approved complex pure domain logic free of adapters/Spring/mocks; architecture tests in `architecture..`; matching `<InboundPortName>Test` & `<ControllerName>Test`; no direct domain behavior calls from `ports.in..`; never `allowEmptyShould(true)`).
 
 ## JVM Containerization
 
-- Multi-stage `Dockerfile`: pinned Java 21 JDK build (`./gradlew bootJar --no-daemon`) + minimal pinned Java 21 JRE runtime.
+- Multi-stage `Dockerfile`: pinned `<build-image>` JDK build (`./gradlew bootJar --no-daemon`) + minimal pinned `<runtime-image>` JRE runtime (matching `<jvm-version>` in `project.md`).
 - Copy `gradlew`, `gradle/`, `build.gradle.kts`, `settings.gradle.kts` before `src/`; exclude `build/` and `.gradle/` in `.dockerignore`.
 - `ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75.0", "-jar", "/app/app.jar"]`. Local run: `./gradlew bootRun` against `docker compose up <db-service>`.

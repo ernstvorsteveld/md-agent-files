@@ -50,7 +50,7 @@ docs/
    - **Ports** (`ports.in` & `ports.out`): inbound use-case/query interfaces, commands/queries (with `pageNumber`/`pageSize` on collection queries), outbound SPI/repository interfaces.
    - **Application Services** (`application`): 1-to-1 use-case/query implementations of `ports.in` and dedicated async command handlers (orchestration only).
    - **Adapters** (`adapters.in` & `adapters.out`): driving adapters (e.g., `adapters.in.rest` implementing generated OpenAPI interfaces) and driven adapters (persistence, async event bus, external clients).
-   - **Testing Strategy**: 1-to-1 mapping from EARS criteria to expressive inbound-boundary tests (`ports.in` and, for HTTP APIs, `adapters.in.rest` HTTP API tests; eventual async assertions with no fixed sleeps; no isolated unit tests, no code mocking; containerized infrastructure and wire-level HTTP stubs), plus automated architecture boundary checks.
+   - **Testing Strategy**: 1-to-1 mapping from EARS criteria to expressive inbound-boundary tests (`ports.in` and, for HTTP APIs, `adapters.in.rest` HTTP API tests; eventual async assertions with no fixed sleeps; no isolated unit tests by default—only when approved for complex pure domain logic; no code mocking; containerized infrastructure and wire-level HTTP stubs), plus automated architecture boundary checks.
 3. Verify zero dependency cycles (`adapters -> ports -> domain.model`; `application -> ports + domain core`).
 4. **Approval Gate**: Present `design.md` and ask the user for explicit approval before moving on.
 5. **OpenAPI Contract Gate (if HTTP REST API is involved)**: Update `<openapi-spec>` (contract-first) and obtain explicit user approval before writing `tasks.md`.

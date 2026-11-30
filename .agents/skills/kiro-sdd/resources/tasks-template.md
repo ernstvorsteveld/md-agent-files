@@ -1,6 +1,6 @@
 # Implementation Plan: <Capability Name>
 
-Follow outside-in TDD (Red -> Green -> Refactor) through inbound boundaries (`ports.in` and, for HTTP APIs, `adapters.in.rest`; no isolated unit tests, no code mocking; use async polling assertions for async command handling). Mark each item `[x]` only after its tests pass.
+Follow outside-in TDD (Red -> Green -> Refactor) through inbound boundaries (`ports.in` and, for HTTP APIs, `adapters.in.rest`; no isolated unit tests except approved complex pure domain logic; no code mocking; use async polling assertions for async command handling). Mark each item `[x]` only after its tests pass.
 
 - [ ] 1. Port contracts and test infrastructure setup
   - [ ] 1.1 Define `ports.in.<UseCase>` and `ports.out.<Repository/Client>` contracts (plus containerized infrastructure / HTTP stub test harness if external systems are required)

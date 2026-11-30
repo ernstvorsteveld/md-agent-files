@@ -2,7 +2,19 @@
 
 *(Copy or rename this file to `project.md` in your project root and replace the placeholders below with your project-specific choices.)*
 
-All project-specific coordinates, paths, backing services, and dependencies live in `project.md`.
+All project-specific coordinates, versions, paths, backing services, and dependencies live in `project.md`.
+
+## Toolchain & Stack Versions
+
+*(Pin exact versions here; shared stack rules reference these placeholders instead of hardcoding versions.)*
+
+- **Language version (`<language-version>`)**: `<e.g., 25 / 2.1>`
+- **JVM toolchain (`<jvm-version>`)**: `<e.g., 25 / 21>` *(for JVM projects)*
+- **Build tool (`<build-tool-version>`)**: `<e.g., Gradle 8.x>`
+- **Framework (`<framework-version>`)**: `<e.g., Spring Boot 3.x>`
+- **Container images**:
+  - Build (`<build-image>`): `<e.g., eclipse-temurin:25-jdk>`
+  - Runtime (`<runtime-image>`): `<e.g., eclipse-temurin:25-jre>`
 
 ## Identity & Package Coordinates
 

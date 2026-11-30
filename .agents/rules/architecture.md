@@ -9,7 +9,7 @@
 - **`application/`**: Orchestration-only implementations (strict 1-to-1 per `ports.in` interface; never combine multiple `ports.in` interfaces) + dedicated async command/event handlers (no `ports.in` interface needed).
 - **`ports/in/`** (`ports.in`): Driving port interfaces, commands/queries, port DTOs/results.
 - **`ports/out/`** (`ports.out`): Driven SPI/repository interfaces.
-- **Pagination (`ports.in` & `ports.out`)**: Every collection/list/search query (excluding single-aggregate ID lookups) must include `pageNumber` (0-based, default `0`) and `pageSize` (default `20`).
+- **Pagination (`ports.in` & `ports.out`)**: Every collection/list/search query (excluding single-aggregate ID lookups) must include `pageNumber` (0-based, default `0`), `pageSize` (`1`–`100`, default `20`), and a deterministic sort order.
 - **`adapters/in/`** (`adapters.in`): Driving adapters (`adapters/in/rest/`, CLI, consumers) calling `ports.in`.
 - **`adapters/out/`** (`adapters.out`): Driven adapters (persistence, async event bus, external clients) implementing `ports.out`.
 
