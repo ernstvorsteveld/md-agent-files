@@ -13,7 +13,7 @@ Obtain explicit approval for each artifact before proceeding (never write tests/
 ## Living Specs & Execution
 
 - **By domain capability**: Group by lasting capability (e.g., `task-lifecycle`), never tickets/PRs. Each rule has one owning `requirements.md`.
-- **Shared glossary**: Maintain all Ubiquitous Language terms in `docs/glossary.md`; do not add `## Glossary` sections to `requirements.md`.
+- **Shared glossary**: Maintain all Ubiquitous Language terms in `docs/glossary.md` as a Markdown table (not a bulleted list); do not add `## Glossary` sections to `requirements.md`.
 - **Update in place**: On changes or bug fixes, update the owning `requirements.md` (and `design.md` / `<openapi-spec>` if needed) with approval, append an incremental TDD section to `tasks.md`, and update tests.
 - **Requirement IDs**: Keep EARS IDs stable (mark obsolete `*(Retired)*`) by default; remove/renumber only when requested, syncing all references.
 - **Discipline**: Execute `tasks.md` in order (Red -> Green -> Refactor); mark `[x]` only when tests pass. Stop and update specs with approval if assumptions change.

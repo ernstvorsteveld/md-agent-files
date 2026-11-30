@@ -80,7 +80,7 @@ For each unchecked task in `tasks.md`, strictly in order:
 4. **Refactor**: Clean up design/readability while keeping all tests green.
 5. **Verify**: Ask the user for permission before running test commands.
 6. **Check Off**: Update `- [ ]` to `- [x]` in `.kiro/specs/<capability-name>/tasks.md`.
-7. **Sync Glossary**: Ensure any new or refined domain terms are captured in `docs/glossary.md`.
+7. **Sync Glossary**: Ensure any new or refined domain terms are captured in `docs/glossary.md` as a Markdown table (not a bulleted list).
 
 ---
 
