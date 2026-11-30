@@ -9,5 +9,4 @@ Shared rules live under `.agents/rules/`, task-specific skills live under `.agen
 @[Domain-Driven Design Rules](.agents/rules/ddd.md)
 @[Architecture & Hexagonal Rules](.agents/rules/architecture.md)
 @[Command Handling & Persistence Rules](.agents/rules/command-handling.md)
-@[OpenAPI & REST Adapter Rules](.agents/rules/openapi.md)
 @[Testing & TDD Rules](.agents/rules/testing.md)
