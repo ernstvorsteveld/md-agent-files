@@ -77,6 +77,15 @@ class InitAgentsCliTest(unittest.TestCase):
                     / "SKILL.md"
                 ).is_file()
             )
+            self.assertTrue(
+                (
+                    target
+                    / ".agents"
+                    / "skills"
+                    / "kotlin-gradle-bootstrap"
+                    / "SKILL.md"
+                ).is_file()
+            )
             self.assertEqual(
                 (target / "AGENTS.md").read_text(encoding="utf-8"),
                 (REPO_ROOT / "AGENTS.md").read_text(encoding="utf-8"),
