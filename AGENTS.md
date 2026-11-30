@@ -1,6 +1,6 @@
 # Agent Rules
 
-Shared rules live under `.agents/rules/` and project-specific configuration lives in `project.md` at the project root.
+Shared rules live under `.agents/rules/`, task-specific skills live under `.agents/skills/`, and project-specific configuration lives in `project.md` at the project root.
 
 @[Safety & Operational Rules](.agents/rules/safety.md)
 @[Workflow Rules](.agents/rules/workflow.md)
@@ -11,4 +11,3 @@ Shared rules live under `.agents/rules/` and project-specific configuration live
 @[Command Handling & Persistence Rules](.agents/rules/command-handling.md)
 @[OpenAPI & REST Adapter Rules](.agents/rules/openapi.md)
 @[Testing & TDD Rules](.agents/rules/testing.md)
-@[Docker & Compose Rules](.agents/rules/docker.md)

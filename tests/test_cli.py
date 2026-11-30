@@ -40,6 +40,20 @@ class InitAgentsCliTest(unittest.TestCase):
             self.assertTrue(
                 (target / ".agents" / "skills" / "kiro-sdd" / "SKILL.md").is_file()
             )
+            self.assertTrue(
+                (target / ".agents" / "skills" / "docker-compose" / "SKILL.md").is_file()
+            )
+            self.assertTrue(
+                (
+                    target
+                    / ".agents"
+                    / "skills"
+                    / "docker-compose"
+                    / "resources"
+                    / "dockerignore-template"
+                ).is_file()
+            )
+            self.assertFalse((target / ".agents" / "rules" / "docker.md").exists())
             self.assertEqual(
                 (target / "AGENTS.md").read_text(encoding="utf-8"),
                 (REPO_ROOT / "AGENTS.md").read_text(encoding="utf-8"),
