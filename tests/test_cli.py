@@ -68,6 +68,15 @@ class InitAgentsCliTest(unittest.TestCase):
                 ).is_file()
             )
             self.assertFalse((target / ".agents" / "rules" / "openapi.md").exists())
+            self.assertTrue(
+                (
+                    target
+                    / ".agents"
+                    / "skills"
+                    / "java-gradle-bootstrap"
+                    / "SKILL.md"
+                ).is_file()
+            )
             self.assertEqual(
                 (target / "AGENTS.md").read_text(encoding="utf-8"),
                 (REPO_ROOT / "AGENTS.md").read_text(encoding="utf-8"),
