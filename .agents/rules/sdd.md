@@ -1,19 +1,19 @@
 # Spec-Driven Development (Kiro SDD) Rules
 
-Follow Kiro SDD under `.kiro/specs/<capability-name>/` using `.agents/skills/kiro-sdd/SKILL.md`.
+Author living specs under `.kiro/specs/<capability-name>/` per `.agents/skills/kiro-sdd/SKILL.md`; run gates/execution per `orchestration.md`.
 
-## 3-Phase Spec Gate
+## 3-Phase Spec Artifacts
 
-Obtain explicit approval for each artifact before proceeding (never write tests/code before all three are approved):
+Get explicit user approval in order before writing tests/code:
 
-1. **`requirements.md`**: User stories + numbered EARS criteria (`WHEN ... the system shall ...`, `IF ... THEN ...`, `WHILE ...`, `The system shall ...`).
-2. **`design.md`**: DDD/Hexagonal mapping (`domain`, `ports.in`/`ports.out`, `application`, `adapters.in`/`adapters.out`, error handling, inbound-boundary + architecture test mapping). If HTTP REST API: also update and get approval for `<openapi-spec>` before `tasks.md`.
-3. **`tasks.md`**: Ordered TDD checklist (`- [ ] 1.`, `- [ ] 1.1`) referencing requirement IDs (`_Requirements: 1.1, 1.2_`).
+1. **`requirements.md`**: User stories + numbered EARS (`WHEN`, `IF ... THEN`, `WHILE`, `The system shall`).
+2. **`design.md`**: DDD/Hexagonal/error/test mapping (+ `<openapi-spec>` if REST, approved before `tasks.md`).
+3. **`tasks.md`**: Ordered TDD checklist (`- [ ] 1.`, `- [ ] 1.1`) citing EARS IDs (`_Requirements: 1.1_`).
 
-## Living Specs & Execution
+## Living Spec Conventions
 
-- **By domain capability**: Group by lasting capability (e.g., `task-lifecycle`), never tickets/PRs. Each rule has one owning `requirements.md`.
-- **Shared glossary**: Maintain all Ubiquitous Language terms in `docs/glossary.md` as a Markdown table (not a bulleted list); do not add `## Glossary` sections to `requirements.md`.
-- **Update in place**: On changes or bug fixes, update the owning `requirements.md` (and `design.md` / `<openapi-spec>` if needed) with approval, append an incremental TDD section to `tasks.md`, and update tests.
-- **Requirement IDs**: Keep EARS IDs stable (mark obsolete `*(Retired)*`) by default; remove/renumber only when requested, syncing all references.
-- **Discipline**: Execute `tasks.md` in order (Red -> Green -> Refactor); mark `[x]` only when tests pass. Stop and update specs with approval if assumptions change.
+- **Domain capability**: Group by lasting capability (`task-lifecycle`), never tickets/PRs; one owning `requirements.md` per invariant.
+- **Shared glossary**: Keep Ubiquitous Language in `docs/glossary.md` Markdown table (no bullets; no `## Glossary` in `requirements.md`).
+- **Update in place**: Update owning specs in place on changes/bugs and append incremental TDD tasks.
+- **Stable IDs**: Keep EARS IDs stable (mark obsolete `*(Retired)*`); renumber only if requested, syncing all refs.
+- **Spec sync**: Stop and update specs with approval if assumptions change.
