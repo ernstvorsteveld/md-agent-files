@@ -4,6 +4,7 @@ Shared rules live under `.agents/rules/`, task-specific skills live under `.agen
 
 @[Safety & Operational Rules](.agents/rules/safety.md)
 @[Workflow Rules](.agents/rules/workflow.md)
+@[Orchestration Rules](.agents/rules/orchestration.md)
 @[Project Configuration](project.md)
 @[Spec-Driven Development Rules](.agents/rules/sdd.md)
 @[Domain-Driven Design Rules](.agents/rules/ddd.md)

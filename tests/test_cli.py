@@ -36,9 +36,37 @@ class InitAgentsCliTest(unittest.TestCase):
             self.assertTrue((target / ".agents" / "hooks.json").is_file())
             self.assertTrue((target / ".agents" / "hooks" / "guard_tools.py").is_file())
             self.assertTrue((target / ".agents" / "rules" / "safety.md").is_file())
+            self.assertTrue(
+                (target / ".agents" / "rules" / "orchestration.md").is_file()
+            )
             self.assertFalse((target / ".agents" / "rules" / "project.md").exists())
             self.assertTrue(
                 (target / ".agents" / "skills" / "kiro-sdd" / "SKILL.md").is_file()
+            )
+            self.assertTrue(
+                (
+                    target / ".agents" / "skills" / "spec-orchestrator" / "SKILL.md"
+                ).is_file()
+            )
+            self.assertTrue(
+                (
+                    target
+                    / ".agents"
+                    / "skills"
+                    / "spec-orchestrator"
+                    / "resources"
+                    / "review-template.md"
+                ).is_file()
+            )
+            self.assertTrue(
+                (
+                    target
+                    / ".agents"
+                    / "skills"
+                    / "spec-orchestrator"
+                    / "resources"
+                    / "verification-template.md"
+                ).is_file()
             )
             self.assertTrue(
                 (target / ".agents" / "skills" / "docker-compose" / "SKILL.md").is_file()

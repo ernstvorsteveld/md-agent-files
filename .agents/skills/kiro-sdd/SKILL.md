@@ -1,95 +1,54 @@
 ---
 name: kiro-sdd
 description: >-
-  Runbook for Kiro Spec-Driven Development in this DDD/Hexagonal project.
-  Use this skill whenever starting a new capability, refining requirements, designing
-  domain/ports/adapters changes, or executing tasks from `.kiro/specs/<capability-name>/`.
+  Runbook for authoring Kiro Spec-Driven Development artifacts (`requirements.md`, `design.md`,
+  `tasks.md`) under `.kiro/specs/<capability-name>/` and `docs/glossary.md`. Use `spec-orchestrator`
+  for critic gates, approvals, and TDD execution.
 ---
 
-# Kiro Spec-Driven Development Runbook
+# Kiro SDD Authoring Runbook
 
-Follow this 3-phase spec gate followed by Phase 4 TDD execution strictly for every capability. Never skip an approval gate.
+Defines **what** goes into living specs under `.kiro/specs/<capability-name>/`. Run worker delegation, critic/approval gates, and TDD execution via `.agents/skills/spec-orchestrator/SKILL.md`.
 
-## Directory Convention
-
-Specs are organized as **living domain capabilities** under `.kiro/specs/`, sharing a single Ubiquitous Language glossary:
+## Directory Layout
 
 ```text
-docs/
-└── glossary.md              # Shared Ubiquitous Language across all capabilities
-
-.kiro/specs/
-└── <capability-name>/
-    ├── requirements.md      # Phase 1: User stories + EARS acceptance criteria
-    ├── design.md            # Phase 2: DDD model, ports, application, adapters, test mapping
-    └── tasks.md             # Phase 3: Ordered TDD task checklist linked to requirement IDs
+docs/glossary.md                         # Shared Ubiquitous Language (Markdown table)
+.kiro/specs/<capability-name>/
+├── requirements.md                      # Phase 1: User stories + numbered EARS
+├── design.md                            # Phase 2: DDD/Hexagonal/error/test mapping
+├── tasks.md                             # Phase 3: Ordered TDD slices -> EARS IDs
+├── review.md                            # Static review & verdict (spec-orchestrator)
+└── verification.md                      # Runtime verification (spec-orchestrator)
 ```
-
----
 
 ## Phase 1: Requirements (`requirements.md`)
 
-1. Use the template in [requirements-template.md](./resources/requirements-template.md).
-2. Capture clear user stories (`As a ..., I want ..., so that ...`).
-3. Express every acceptance criterion in **EARS** (Easy Approach to Requirements Syntax):
-   - **Ubiquitous**: `The <system> shall <response>.`
-   - **Event-driven**: `WHEN <trigger>, the <system> shall <response>.`
-   - **State-driven**: `WHILE <state>, the <system> shall <response>.`
-   - **Unwanted behavior**: `IF <condition>, THEN the <system> shall <response>.`
-   - **Optional**: `WHERE <feature>, the <system> shall <response>.`
-4. Number every requirement and criterion (`1.1`, `1.2`, `2.1`, ...) so `design.md`, `tasks.md`, and tests can reference them directly.
-5. **Approval Gate**: Present `requirements.md` and ask the user for explicit approval before moving to Phase 2.
+1. Use [requirements-template.md](./resources/requirements-template.md).
+2. Write problem-space user stories (`As a ..., I want ..., so that ...`) with zero architecture/framework details.
+3. Express every acceptance criterion in **EARS**:
+   - Ubiquitous: `The <system> shall <response>.`
+   - Event-driven: `WHEN <trigger>, the <system> shall <response>.`
+   - State-driven: `WHILE <state>, the <system> shall <response>.`
+   - Unwanted: `IF <condition>, THEN the <system> shall <response>.`
+   - Optional: `WHERE <feature>, the <system> shall <response>.`
+4. Number criteria (`1.1`, `1.2`, ...) for 1-to-1 traceability; add new/refined terms to `docs/glossary.md` Markdown table.
 
----
+## Phase 2: Design (`design.md` + `<openapi-spec>`)
 
-## Phase 2: Design (`design.md`)
-
-1. Use the template in [design-template.md](./resources/design-template.md).
-2. Map each requirement onto the hexagonal architecture:
-   - **Ubiquitous Language & Domain Core** (`domain.model` & `domain.services`): aggregates, entities, value objects, domain invariants, domain events (including `CommandId` / `CommandStoredEvent`), domain exceptions, and pure domain services.
-   - **Ports** (`ports.in` & `ports.out`): inbound use-case/query interfaces, commands/queries (with `pageNumber`/`pageSize` on collection queries), outbound SPI/repository interfaces.
-   - **Application Services** (`application`): 1-to-1 use-case/query implementations of `ports.in` and dedicated async command handlers (orchestration only).
-   - **Adapters** (`adapters.in` & `adapters.out`): driving adapters (e.g., `adapters.in.rest` implementing generated OpenAPI interfaces) and driven adapters (persistence, async event bus, external clients).
-   - **Testing Strategy**: 1-to-1 mapping from EARS criteria to expressive inbound-boundary tests (`ports.in` and, for HTTP APIs, `adapters.in.rest` HTTP API tests; eventual async assertions with no fixed sleeps; no isolated unit tests by default—only when approved for complex pure domain logic; no code mocking; containerized infrastructure and wire-level HTTP stubs), plus automated architecture boundary checks.
-3. Verify zero dependency cycles (`adapters -> ports -> domain.model`; `application -> ports + domain core`).
-4. **Approval Gate**: Present `design.md` and ask the user for explicit approval before moving on.
-5. **OpenAPI Contract Gate (if HTTP REST API is involved)**: Update `<openapi-spec>` (contract-first) and obtain explicit user approval before writing `tasks.md`.
-
----
+1. Use [design-template.md](./resources/design-template.md).
+2. Map approved EARS criteria onto `ddd.md`, `architecture.md`, `command-handling.md`, and `testing.md`: `domain.model`/`domain.services` (incl. `CommandId`/`CommandStoredEvent`), `ports.in`/`ports.out` (paginated collection queries), `application` (1-to-1 services + async command handlers), `adapters.in`/`adapters.out`, error table, and test strategy (explicitly justify any complex pure `domain` unit tests).
+3. If REST applies, update `<openapi-spec>` per `.agents/skills/openapi-rest/SKILL.md` before Phase 3.
 
 ## Phase 3: Tasks (`tasks.md`)
 
-1. Use the template in [tasks-template.md](./resources/tasks-template.md).
-2. Break the design into small, ordered outside-in TDD slices driven through inbound boundaries (`ports.in` and `adapters.in.rest`):
-   - Define `ports.in` / `ports.out` contracts and test harness (real wiring + containerized infrastructure and/or HTTP stubs if needed)
-   - For each capability/EARS requirement group: write failing `ports.in` tests first (Red), then implement `domain` core, `application` (intake service + async command handler when mutating), and real `adapters.out` to pass (Green), then refactor
-   - When an HTTP REST API is involved: generate OpenAPI server stubs outside `./src`, write failing HTTP API tests under `adapters.in.rest`, implement the controller delegating to `ports.in`, and update `<http-examples-doc>`
-   - Verify automated architecture boundary rules pass
-3. Every task must reference its requirement IDs (e.g., `_Requirements: 1.1, 1.2_`).
-4. **Approval Gate**: Present `tasks.md` and ask the user for explicit approval before writing any test or production code.
-
----
-
-## Phase 4: TDD Execution
-
-For each unchecked task in `tasks.md`, strictly in order:
-
-1. **Plan**: State the exact files to create/edit and obtain explicit user permission before making changes.
-2. **Red**: Write the failing inbound-boundary test(s) corresponding to the referenced EARS acceptance criteria.
-3. **Green**: Write the minimal production code (and update `<http-examples-doc>` when HTTP endpoints change) to make the test(s) pass.
-4. **Refactor**: Clean up design/readability while keeping all tests green.
-5. **Verify**: Ask the user for permission before running test commands.
-6. **Check Off**: Update `- [ ]` to `- [x]` in `.kiro/specs/<capability-name>/tasks.md`.
-7. **Sync Glossary**: Ensure any new or refined domain terms are captured in `docs/glossary.md` as a Markdown table (not a bulleted list).
-
----
+1. Use [tasks-template.md](./resources/tasks-template.md).
+2. Slice the design into ordered outside-in TDD tasks: port contracts/harness -> per-requirement `ports.in` Red tests + `domain`/`application`/`adapters.out` Green/Refactor -> REST stubs + `adapters.in.rest` tests + controller + `<http-examples-doc>` (if REST) -> architecture verification.
+3. Cite EARS IDs on every task (`_Requirements: 1.1, 1.2_`).
 
 ## Updating Existing Capabilities
 
-When behavior changes or a bug reveals an undocumented rule:
-
-1. **Locate the owning capability** under `.kiro/specs/<capability-name>/` (never duplicate the same invariant in a second capability).
-2. **Update `requirements.md` in place** (keep existing EARS IDs stable or mark obsolete ones `*(Retired)*` by default; remove and renumber cleanly when requested, syncing all references), sync `docs/glossary.md` if terms changed, and obtain user approval.
-3. **Update `design.md` (and `<openapi-spec>` if HTTP contracts change) in place** if domain types, ports, or adapters change, and obtain user approval.
-4. **Append an incremental TDD section** to `tasks.md` referencing the added/changed requirement IDs, and obtain user approval.
-5. **Execute via outside-in TDD** through `ports.in` (and `adapters.in.rest` HTTP API tests, when applicable), updating or retiring the corresponding tests (and `<http-examples-doc>` if HTTP endpoints changed).
+1. Locate the single owning `.kiro/specs/<capability-name>/` (never duplicate invariants).
+2. Update `requirements.md` and `docs/glossary.md` in place (keep IDs stable; mark obsolete `*(Retired)*` unless renumbering is requested, syncing all refs).
+3. Update `design.md` (and `<openapi-spec>` if REST changes) in place as needed.
+4. Append an incremental TDD section to `tasks.md` citing added/changed EARS IDs; execute via `spec-orchestrator`.
