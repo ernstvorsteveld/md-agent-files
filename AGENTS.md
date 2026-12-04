@@ -1,6 +1,6 @@
 # Agent Rules
 
-Shared rules live under `.agents/rules/`, task-specific skills live under `.agents/skills/`, and project-specific configuration lives in `project.md` at the project root.
+Shared rules live under `.agents/rules/`, worker role definitions live under `.agents/agents/`, task-specific skills live under `.agents/skills/`, and project-specific configuration lives in `project.md` at the project root.
 
 @[Safety & Operational Rules](.agents/rules/safety.md)
 @[Workflow Rules](.agents/rules/workflow.md)
