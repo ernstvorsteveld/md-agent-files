@@ -13,7 +13,9 @@
 #### Acceptance Criteria
 
 1.1. WHEN <trigger event>, the <system/domain concept> shall <expected behavior>.
+
 1.2. IF <invalid condition>, THEN the <system/domain concept> shall <reject / raise domain error>.
+
 1.3. WHILE <state>, the <system/domain concept> shall <constraint or behavior>.
 
 ### Requirement 2: <Short Capability Title>

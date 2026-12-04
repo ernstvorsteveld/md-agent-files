@@ -32,7 +32,7 @@ docs/glossary.md                         # Shared Ubiquitous Language (Markdown 
    - State-driven: `WHILE <state>, the <system> shall <response>.`
    - Unwanted: `IF <condition>, THEN the <system> shall <response>.`
    - Optional: `WHERE <feature>, the <system> shall <response>.`
-4. Number criteria (`1.1`, `1.2`, ...) for 1-to-1 traceability; add new/refined terms to `docs/glossary.md` Markdown table.
+4. Number criteria (`1.1`, `1.2`, ...) separated by blank lines (so Markdown renders each criterion individually rather than collapsing them into one paragraph) for 1-to-1 traceability; add new/refined terms to `docs/glossary.md` Markdown table.
 
 ## Phase 2: Design (`design.md` + `<openapi-spec>`)
 
@@ -43,7 +43,7 @@ docs/glossary.md                         # Shared Ubiquitous Language (Markdown 
 ## Phase 3: Tasks (`tasks.md`)
 
 1. Use [tasks-template.md](./resources/tasks-template.md).
-2. Slice the design into ordered outside-in TDD tasks: port contracts/harness -> per-requirement `ports.in` Red tests + `domain`/`application`/`adapters.out` Green/Refactor -> REST stubs + `adapters.in.rest` tests + controller + `<http-examples-doc>` (if REST) -> architecture verification.
+2. Slice the design into ordered outside-in TDD tasks: port contracts/harness and complete shared contract/schema fixtures upfront -> per-requirement `ports.in` Red tests + `domain`/`application`/`adapters.out` Green/Refactor -> REST stubs + `adapters.in.rest` tests + controller + `<http-examples-doc>` (if REST) -> architecture verification.
 3. Cite EARS IDs on every task (`_Requirements: 1.1, 1.2_`).
 
 ## Updating Existing Capabilities

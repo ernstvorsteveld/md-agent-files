@@ -3,7 +3,7 @@
 Execute slices in order via `.agents/skills/spec-orchestrator/SKILL.md` and `.agents/rules/testing.md`. The Orchestrator marks `- [x]` only after `review.md` and `verification.md` both report `PASS`.
 
 - [ ] 1. Port contracts and test infrastructure setup
-  - [ ] 1.1 Define `ports.in.<UseCase>` and `ports.out.<Repository/Client>` contracts (plus containerized infrastructure / HTTP stub test harness if external systems are required)
+  - [ ] 1.1 Define `ports.in.<UseCase>` and `ports.out.<Repository/Client>` contracts, test harness (plus containerized infrastructure / HTTP stub setup if required), and complete shared schema/contract test fixtures (e.g., full OpenAPI fixture covering all approved requirements) so subsequent slices focus on incremental Red tests and Green/Refactor implementation
     - _Requirements: 1.1_
 - [ ] 2. Requirement 1 behavior via `ports.in`
   - [ ] 2.1 Write failing inbound port tests against `ports.in.<UseCase>` covering EARS criteria `1.1`, `1.2`, `1.3`
