@@ -43,7 +43,7 @@ docs/glossary.md                         # Shared Ubiquitous Language (Markdown 
 ## Phase 3: Tasks (`tasks.md`)
 
 1. Use [tasks-template.md](./resources/tasks-template.md).
-2. Slice the design into ordered outside-in TDD tasks: port contracts/harness and complete shared contract/schema fixtures upfront -> per-requirement `ports.in` Red tests + `domain`/`application`/`adapters.out` Green/Refactor -> REST stubs + `adapters.in.rest` tests + controller + `<http-examples-doc>` (if REST) -> architecture verification.
+2. Slice the design into coarse, cohesive outside-in TDD vertical slices (avoid micro-slicing per single EARS criterion or layer): shared port contracts/harness and contract/schema fixtures upfront -> 1 vertical slice per inbound use-case/port combining happy path + edge/error EARS (`ports.in` Red tests + `domain`/`application`/`adapters.out` Green/Refactor, ~3–6 related EARS IDs per slice) -> cohesive REST adapter slice(s) (stubs + `adapters.in.rest` tests + controller + `<http-examples-doc>`, if REST) + architecture verification.
 3. Cite EARS IDs on every task (`_Requirements: 1.1, 1.2_`).
 
 ## Updating Existing Capabilities

@@ -10,29 +10,35 @@ description: >-
 
 Tool-agnostic protocol for `.agents/rules/orchestration.md`. Spec authoring rules live in `.agents/skills/kiro-sdd/SKILL.md`. Templates: [review-template.md](./resources/review-template.md) (`review.md`) and [verification-template.md](./resources/verification-template.md) (`verification.md`).
 
-## Roles, Responsibilities & Access
+## Orchestrator & Worker Index
 
-*(All workers may read `docs/glossary.md` and `project.md`. All spec/blackboard paths live under `.kiro/specs/<capability-name>/`.)*
+- **`Orchestrator` (Main Session)**: Owns state, `safety.md` permission gates, worker dispatch, retries, and user approvals. May read all workspace/spec files; may write only `[x]` check-offs in `tasks.md`; delegates all commands and authoring.
+- **Isolated Workers**: Role boundaries, read/write/command permissions, guardrails, and done criteria live in `.agents/agents/`:
 
-| Role | Responsibility | May Read | May Write | Commands |
-| :--- | :--- | :--- | :--- | :--- |
-| **`Orchestrator`** | State, `safety.md` gates, dispatch, retries, user approvals | All workspace/spec files | `tasks.md` (`[x]` only) | None (delegates) |
-| **`Specifier`** | Problem-space requirements & glossary | User goal, `requirements.md`, `review.md` | `requirements.md`, `docs/glossary.md` | None |
-| **`Architect`** | DDD/Hexagonal design & OpenAPI spec | Approved `requirements.md`, `design.md`, `<openapi-spec>`, workspace, `review.md` | `design.md`, `<openapi-spec>` | None |
-| **`Technical Lead`** | Ordered outside-in TDD task plan | Approved `requirements.md`, `design.md`, `<openapi-spec>`, `tasks.md`, `review.md` | `tasks.md` | None |
-| **`Critic/Validator`** | Adversarial static audit | Target specs/tests/code, `.agents/rules/*`, skills | `review.md` | None |
-| **`Test Author`** | Red inbound tests, harness & port contracts | Approved specs, `review.md`, `verification.md` | Inbound tests, harness, task-scoped `ports` | Approved codegen only *(REST)* |
-| **`Implementer`** | Green/Refactor code & HTTP examples | Approved specs, Red tests, `review.md`, `verification.md` | Prod code (`domain`/`application`/`ports`/`adapters`/root), `<http-examples-doc>` | Approved build/test commands |
-| **`Runtime Tester/Verifier`** | Independent test/arch execution & EARS coverage | Approved specs, source/test files, `review.md` | `verification.md` | Approved test/arch commands |
+| Role | Role File | Primary Output |
+| :--- | :--- | :--- |
+| **`Specifier`** | `.agents/agents/specifier.md` | `requirements.md`, `docs/glossary.md` |
+| **`Architect`** | `.agents/agents/architect.md` | `design.md`, `<openapi-spec>` |
+| **`Technical Lead`** | `.agents/agents/technical-lead.md` | `tasks.md` |
+| **`Critic/Validator`** | `.agents/agents/critic-validator.md` | `review.md` |
+| **`Test Author`** | `.agents/agents/test-author.md` | Inbound tests, harness, task-scoped `ports` |
+| **`Implementer`** | `.agents/agents/implementer.md` | Production code, `<http-examples-doc>` |
+| **`Runtime Tester/Verifier`** | `.agents/agents/runtime-verifier.md` | `verification.md` |
 
 ## Strict Handoff Contract
 
-Pass each isolated worker **only**:
-1. Its table row + guardrail/done bullet + relevant rule/skill paths.
-2. Scope: `<capability-name>`, phase or `tasks.md` ID(s), iteration (`1/3`–`3/3`).
-3. Exact file paths to read/write and user-approved `safety.md` permission scope.
+Pass each isolated worker **only** the structured dispatch block below—never chat transcripts, prior worker reasoning, or opinions (all state lives on disk):
 
-Never pass chat transcripts, prior worker reasoning, or opinions—all state lives on disk.
+```text
+Role: .agents/agents/<role>.md
+Capability: <capability-name>
+Phase / Task: <Phase 1-3 | Task ID(s)>
+Iteration: <1/3 | 2/3 | 3/3>
+Goal / Trigger: <user goal (Phase 1) | resolve blocking findings in review.md/verification.md | execute task slice>
+Read: <exact file paths, plus active stack rules in AGENTS.md if applicable>
+Write (approved): <exact file paths>
+Commands (approved): <exact commands | None>
+```
 
 ## Orchestrator State Machine
 
@@ -46,20 +52,10 @@ Run in order: `Specifier` (`requirements.md`) -> `Architect` (`design.md`, `<ope
 3. **Gate**: `FAIL` & iter `< 3` -> loop to step 1; `FAIL` at `3/3` -> escalate; `PASS` -> present for user approval (user revisions reset to `1/3` and re-run Generator -> Critic).
 
 ### 2. TDD Slice Pipeline (`tasks.md` in Order)
-1. **Red**: `Test Author` writes task-scoped port/harness contracts + failing inbound tests -> `Critic/Validator` (`review.md`, max 3). *(Optional approved Red failure check.)*
-2. **Green/Refactor**: `Implementer` writes minimal prod code (+ `<http-examples-doc>`) & refactors without altering tests (flags test/spec defects to Orchestrator) -> `Critic/Validator` (`review.md`, max 3).
-3. **Verify**: `Runtime Tester/Verifier` runs approved test/arch suites -> `verification.md` (`PASS | FAIL`). On `FAIL`, route by owner (`Implementer` | `Test Author`) and re-run affected static critique + verification (max 3).
+1. **Red**: `Test Author` writes task-scoped port/harness contracts + failing inbound tests for the vertical slice. *(Optional: dispatch `Critic/Validator` after Red only for high-risk/new boundaries, or run an approved Red failure check.)*
+2. **Green/Refactor**: `Implementer` writes minimal prod code (+ `<http-examples-doc>`) & refactors without altering tests (flags test/spec defects to Orchestrator), keeping any local runs slice-scoped.
+3. **Parallel Gate (`Critic` + `Verify`)**: Dispatch `Critic/Validator` (auditing both Red tests and Green code -> `review.md`) and `Runtime Tester/Verifier` (running full approved test/arch suites -> `verification.md`) **in parallel**. On `FAIL`, route by defect owner (`Test Author` | `Implementer`) and re-run affected gate(s) (max 3).
 4. **Check Off**: Orchestrator marks `[x]` in `tasks.md` only when both `review.md` and `verification.md` report `PASS`.
-
-## Worker Guardrails & Done Criteria
-
-- **`Specifier`**: Problem space only (no architecture/frameworks/unsolicited scope). **Done**: EARS criteria + stable IDs (`kiro-sdd`), glossary table updated, defects resolved.
-- **`Architect`**: Escalate requirement gaps; no unapproved deps. **Done**: cycle-free design (`kiro-sdd`, `ddd.md`, `architecture.md`, `command-handling.md`, `testing.md`, `openapi-rest`), defects resolved.
-- **`Technical Lead`**: Escalate spec conflicts. **Done**: ordered outside-in TDD slices covering every EARS ID (`kiro-sdd`), defects resolved.
-- **`Critic/Validator`**: Adversarial static audit only. **Done**: `PASS | FAIL`; blocking defects cite file/line, rule/EARS ID, owner (`Specifier`|`Architect`|`Technical Lead`|`Test Author`|`Implementer`), and fix criteria.
-- **`Test Author`**: Obey `testing.md` (no mocks/fakes, no direct domain behavior calls in `ports.in` tests, no fixed sleeps). **Done**: failing tests mapped 1-to-1 to EARS IDs, defects resolved.
-- **`Implementer`**: Never weaken/skip/comment/delete approved tests (report conflicts); no unapproved deps. **Done**: minimal refactored code per `ddd.md`/`architecture.md`/`command-handling.md`/`openapi-rest`, defects resolved.
-- **`Runtime Tester/Verifier`**: Never pass if any relevant test fails, is skipped/disabled, or violates `testing.md`. **Done**: command results, EARS coverage matrix, arch check, `PASS | FAIL` with defect owner (`Implementer`|`Test Author`).
 
 ## Escalation (`3/3` Still `FAIL`)
 

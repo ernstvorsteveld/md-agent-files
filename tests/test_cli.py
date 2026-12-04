@@ -40,6 +40,19 @@ class InitAgentsCliTest(unittest.TestCase):
                 (target / ".agents" / "rules" / "orchestration.md").is_file()
             )
             self.assertFalse((target / ".agents" / "rules" / "project.md").exists())
+            for role_file in (
+                "specifier.md",
+                "architect.md",
+                "technical-lead.md",
+                "critic-validator.md",
+                "test-author.md",
+                "implementer.md",
+                "runtime-verifier.md",
+            ):
+                self.assertTrue(
+                    (target / ".agents" / "agents" / role_file).is_file(),
+                    f"Missing copied role file: {role_file}",
+                )
             self.assertTrue(
                 (target / ".agents" / "skills" / "kiro-sdd" / "SKILL.md").is_file()
             )

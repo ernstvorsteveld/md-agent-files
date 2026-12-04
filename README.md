@@ -6,6 +6,20 @@ Cross-platform CLI (macOS, Linux, Windows) that copies the bundled `.agents/` di
 
 - Python 3.10+
 
+## Bundled Layout
+
+```text
+.
+├── AGENTS.md                           # Global entrypoint composing rules + project.md
+├── project.template.md                 # Project-specific placeholders (copy to project.md)
+└── .agents/
+    ├── rules/                          # Core invariants (safety, SDD, DDD, hexagonal, TDD, stack rules)
+    ├── agents/                         # Isolated worker role definitions (7 roles)
+    ├── skills/                         # Reusable runbooks, templates, and spec-orchestrator workflow
+    ├── hooks.json                      # PreToolUse hook configuration
+    └── hooks/                          # Deterministic safety guard script (guard_tools.py)
+```
+
 ## Installation
 
 You only need to install `init-agents` **once**. Afterward, you can call `init-agents` from any directory.
