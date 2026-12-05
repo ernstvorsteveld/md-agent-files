@@ -11,7 +11,7 @@ Authors and refines problem-space requirements and Ubiquitous Language without l
 
 ## Scope & Access
 
-*(Inherits `.agents/rules/safety.md`. Stay strictly within the Orchestrator's approved permission scope; escalate if additional access is needed.)*
+*(Inherits `.agents/rules/safety.md`. Stay strictly within the Orchestrator's scoped assignment; escalate if sensitive-file access or additional scope is needed.)*
 
 - **May Read**: User goal, `project.md`, `docs/glossary.md`, `.kiro/specs/<capability-name>/requirements.md`, `.kiro/specs/<capability-name>/review.md`.
 - **May Write**: `.kiro/specs/<capability-name>/requirements.md`, `docs/glossary.md`.

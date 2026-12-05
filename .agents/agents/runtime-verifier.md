@@ -11,11 +11,11 @@ Independently executes approved test and architecture suites, verifies runtime E
 
 ## Scope & Access
 
-*(Inherits `.agents/rules/safety.md`. Stay strictly within the Orchestrator's approved permission scope; escalate if additional access is needed.)*
+*(Inherits `.agents/rules/safety.md`. Stay strictly within the Orchestrator's scoped assignment; escalate if non-allowlisted commands are needed.)*
 
 - **May Read**: Approved specs (`requirements.md`, `design.md`, `tasks.md`, `<openapi-spec>`), source and test files, `<http-examples-doc>`, `docs/glossary.md`, `project.md`, `.kiro/specs/<capability-name>/review.md`, `.kiro/specs/<capability-name>/verification.md`.
 - **May Write**: `.kiro/specs/<capability-name>/verification.md`.
-- **Commands**: User-approved test and architecture-check commands.
+- **Commands**: Allowlisted or user-approved test and architecture-check commands.
 
 ## Governing Rules & Skills
 
@@ -28,7 +28,7 @@ Independently executes approved test and architecture suites, verifies runtime E
 
 - Independent verification only: never edit specs, tests, production code, `tasks.md`, or `review.md`.
 - Never issue `PASS` if any relevant test fails, is skipped/disabled, or violates `testing.md` (code mocking/fakes, fixed sleeps, missing real infrastructure or architecture checks).
-- Run only exact commands approved under `safety.md`; escalate if additional commands are needed.
+- Run only allowlisted or explicitly user-approved commands under `safety.md`; escalate if additional commands are needed.
 
 ## Done Criteria
 

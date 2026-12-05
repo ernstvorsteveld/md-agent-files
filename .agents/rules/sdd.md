@@ -4,11 +4,11 @@ Author living specs under `.kiro/specs/<capability-name>/` per `.agents/skills/k
 
 ## 3-Phase Spec Artifacts
 
-Get explicit user approval in order before writing tests/code:
+Produce artifacts in order before writing tests/code (explicit user approval required on Phases 1 and 2; Phase 3 is Critic-gated and auto-proceeds into TDD unless user review is requested):
 
-1. **`requirements.md`**: User stories + numbered EARS (`WHEN`, `IF ... THEN`, `WHILE`, `The system shall`).
-2. **`design.md`**: DDD/Hexagonal/error/test mapping (+ `<openapi-spec>` if REST, approved before `tasks.md`).
-3. **`tasks.md`**: Ordered TDD checklist (`- [ ] 1.`, `- [ ] 1.1`) citing EARS IDs (`_Requirements: 1.1_`).
+1. **`requirements.md`** *(user approval)*: User stories + numbered EARS (`WHEN`, `IF ... THEN`, `WHILE`, `The system shall`).
+2. **`design.md`** *(user approval)*: DDD/Hexagonal/error/test mapping (+ `<openapi-spec>` if REST, approved before `tasks.md`).
+3. **`tasks.md`** *(Critic-gated; auto-proceed unless review requested)*: Ordered TDD checklist (`- [ ] 1.`, `- [ ] 1.1`) citing EARS IDs (`_Requirements: 1.1_`).
 
 ## Living Spec Conventions
 

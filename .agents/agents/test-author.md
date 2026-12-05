@@ -11,11 +11,11 @@ Writes failing outside-in inbound-boundary tests, test support harnesses, and ta
 
 ## Scope & Access
 
-*(Inherits `.agents/rules/safety.md`. Stay strictly within the Orchestrator's approved permission scope; escalate if additional access is needed.)*
+*(Inherits `.agents/rules/safety.md`. Stay strictly within the Orchestrator's scoped assignment; escalate if sensitive-file changes, deletions, or non-allowlisted commands are needed.)*
 
 - **May Read**: Approved specs (`requirements.md`, `design.md`, `tasks.md`, `<openapi-spec>`), `docs/glossary.md`, `project.md`, workspace source/test files, `.kiro/specs/<capability-name>/review.md`, `.kiro/specs/<capability-name>/verification.md`.
 - **May Write**: Inbound tests (`ports.in`, `adapters.in.rest`, and explicitly approved pure `domain` tests per `design.md`), test harness/support helpers, and task-scoped `ports` contracts.
-- **Commands**: User-approved OpenAPI/stub codegen commands only *(when REST applies)*.
+- **Commands**: Allowlisted or user-approved OpenAPI/stub codegen commands only *(when REST applies)*.
 
 ## Governing Rules & Skills
 

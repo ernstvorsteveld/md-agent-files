@@ -7,7 +7,7 @@ description: >-
 
 # Kotlin & Gradle Bootstrap Runbook
 
-Procedural setup for a new Kotlin + Gradle Kotlin DSL + Spring Boot hexagonal project. Obey `.agents/rules/safety.md` (user permission for files, commands, and dependency/plugin versions) and `.agents/rules/kotlin-gradle.md` (source of truth for flags, stack, packages, composition root, and ArchUnit).
+Procedural setup for a new Kotlin + Gradle Kotlin DSL + Spring Boot hexagonal project. Obey `.agents/rules/safety.md` (user permission for build/dependency configs, deletions, and non-allowlisted commands) and `.agents/rules/kotlin-gradle.md` (source of truth for flags, stack, packages, composition root, and ArchUnit).
 
 1. **Configure `project.md`**: Gather all placeholder values in `project.template.md` from the user (never invent versions, coordinates, or deps) and write `project.md` at project root, leaving `project.template.md` untouched.
 2. **Wire rules & glossary**:
@@ -20,5 +20,5 @@ Procedural setup for a new Kotlin + Gradle Kotlin DSL + Spring Boot hexagonal pr
    - Create `src/test/kotlin/<base-package-path>/` (`architecture/`, `ports/in/`, `adapters/in/rest/` if REST) with ArchUnit tests.
    - Do **not** write feature code or feature tests during bootstrap.
 4. **Verify & continue**:
-   - Run `./gradlew check` (with permission) to confirm build and ArchUnit pass.
+   - Run `./gradlew check` to confirm build and ArchUnit pass.
    - Continue via `docker-compose`, `openapi-rest`, and `kiro-sdd` + `spec-orchestrator` for the first capability.

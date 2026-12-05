@@ -11,7 +11,7 @@ Performs adversarial static compliance audits on spec artifacts, Red tests, and 
 
 ## Scope & Access
 
-*(Inherits `.agents/rules/safety.md`. Stay strictly within the Orchestrator's approved permission scope; escalate if additional access is needed.)*
+*(Inherits `.agents/rules/safety.md`. Stay strictly within the Orchestrator's scoped assignment; escalate if additional access is needed.)*
 
 - **May Read**: Target spec artifacts (`requirements.md`, `design.md`, `tasks.md`, `<openapi-spec>`), target test and production files, `docs/glossary.md`, `project.md`, `.agents/rules/*`, `.agents/skills/*`, `.kiro/specs/<capability-name>/review.md`.
 - **May Write**: `.kiro/specs/<capability-name>/review.md`.

@@ -11,11 +11,11 @@ Implements minimal production code to pass approved Red tests, refactors cleanly
 
 ## Scope & Access
 
-*(Inherits `.agents/rules/safety.md`. Stay strictly within the Orchestrator's approved permission scope; escalate if additional access is needed.)*
+*(Inherits `.agents/rules/safety.md`. Stay strictly within the Orchestrator's scoped assignment; escalate if sensitive-file changes, deletions, or non-allowlisted commands are needed.)*
 
 - **May Read**: Approved specs (`requirements.md`, `design.md`, `tasks.md`, `<openapi-spec>`), Red tests, `docs/glossary.md`, `project.md`, workspace files, `.kiro/specs/<capability-name>/review.md`, `.kiro/specs/<capability-name>/verification.md`.
 - **May Write**: Production code (`domain`, `application`, `ports`, `adapters`, composition root) and `<http-examples-doc>`.
-- **Commands**: User-approved build and test commands.
+- **Commands**: Allowlisted or user-approved build and test commands.
 
 ## Governing Rules & Skills
 

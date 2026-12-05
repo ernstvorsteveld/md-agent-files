@@ -11,7 +11,7 @@ Translates approved problem-space requirements into a cycle-free DDD/Hexagonal d
 
 ## Scope & Access
 
-*(Inherits `.agents/rules/safety.md`. Stay strictly within the Orchestrator's approved permission scope; escalate if additional access is needed.)*
+*(Inherits `.agents/rules/safety.md`. Stay strictly within the Orchestrator's scoped assignment; escalate if sensitive-file access or additional scope is needed.)*
 
 - **May Read**: Approved `.kiro/specs/<capability-name>/requirements.md`, `.kiro/specs/<capability-name>/design.md`, `<openapi-spec>`, `docs/glossary.md`, `project.md`, workspace files, `.kiro/specs/<capability-name>/review.md`.
 - **May Write**: `.kiro/specs/<capability-name>/design.md`, `<openapi-spec>`.
